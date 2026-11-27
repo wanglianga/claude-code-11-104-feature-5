@@ -92,6 +92,32 @@ async function main() {
   if (!text().includes('激活凭据台账')) throw new Error('激活页未渲染')
   console.log('PASS 激活核验页渲染')
 
+  await act(async () => { clickByText('组合退出') })
+  await sleep(2500)
+  if (!text().includes('家庭组合业务退出')) throw new Error('组合退出页未渲染')
+  if (!text().includes('仍依赖原持有人的服务')) throw new Error('依赖服务区未渲染')
+  if (!text().includes('新旧费用')) throw new Error('新旧费用区未渲染')
+  console.log('PASS 组合退出页渲染')
+
+  // 建一个拆分退出案，验证 CaseView（受让确认/依赖检查/结算/场景注入）渲染
+  const ct = w.localStorage.getItem('simswap_token')
+  const cr = await realFetch(BACKEND + '/api/bundles/1/cases', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + ct },
+    body: JSON.stringify({ path: 'split', service_user_ids: { broadband: 9, secondary: 10 } }),
+  })
+  if (cr.ok) {
+    window.dispatchEvent(new Event('data-changed'))
+  }
+  await sleep(300)
+  await act(async () => { clickByText('组合退出') })
+  await sleep(2500)
+  if (!text().includes('受让确认') ) throw new Error('受让确认区未渲染')
+  if (!text().includes('依赖检查与网络执行计划')) throw new Error('依赖检查区未渲染')
+  if (!text().includes('受让后收费与旧账户结清')) throw new Error('结算区未渲染')
+  if (!text().includes('演练场景注入')) throw new Error('场景注入区未渲染')
+  console.log('PASS 组合退出案详情（受让/依赖/结算/场景注入）渲染')
+
   if (fatal.length) {
     console.error('FATAL RUNTIME ERRORS:\n' + fatal.join('\n---\n'))
     process.exit(1)

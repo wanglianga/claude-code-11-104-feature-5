@@ -84,3 +84,68 @@ export function fmtFull(s?: string | null): string {
   if (!s) return '—'
   return s.replace('T', ' ').slice(0, 16)
 }
+
+// ---------------------------------------------------------------- 家庭组合业务
+export const BUNDLE_STATUS_META: Record<string, { label: string; tone: string }> = {
+  active: { label: '在服务', tone: 'green' },
+  exiting: { label: '退出中', tone: 'amber' },
+  closed: { label: '已关闭', tone: 'gray' },
+}
+
+export const CASE_STATUS_META: Record<string, { label: string; tone: string }> = {
+  consent_pending: { label: '待受让确认', tone: 'amber' },
+  plan_ready: { label: '计划就绪', tone: 'blue' },
+  executing: { label: '网络执行中', tone: 'blue' },
+  takeover_blocked: { label: '接管受阻', tone: 'red' },
+  services_ready: { label: '服务已交接·待处理主号', tone: 'teal' },
+  main_cancelled: { label: '主号已注销', tone: 'teal' },
+  settlement_pending: { label: '待结算', tone: 'amber' },
+  fee_review_required: { label: '旧费待核', tone: 'red' },
+  refund_unknown: { label: '退款结果未知', tone: 'red' },
+  completed: { label: '已办结', tone: 'green' },
+  withdrawn: { label: '已撤回', tone: 'gray' },
+}
+
+export const SERVICE_STATUS_META: Record<string, { label: string; tone: string }> = {
+  active: { label: '仍由原持有人承担', tone: 'amber' },
+  takeover_pending: { label: '待接管', tone: 'gray' },
+  takeover_in_progress: { label: '接管处理中', tone: 'blue' },
+  takeover_failed: { label: '接管被拒', tone: 'red' },
+  transferred: { label: '已生效·责任已转移', tone: 'green' },
+  cancelled: { label: '已注销', tone: 'gray' },
+}
+
+export const CONSENT_ROLE_LABEL: Record<string, string> = {
+  original_holder: '原持有人退出同意',
+  service_user: '服务使用人受让',
+  new_holder: '整体受让新持有人',
+}
+
+export const CONSENT_DECISION_META: Record<string, { label: string; tone: string }> = {
+  pending: { label: '待签署', tone: 'amber' },
+  agreed: { label: '已签署同意', tone: 'green' },
+  declined: { label: '已拒绝', tone: 'red' },
+  withdrawn: { label: '已撤回', tone: 'gray' },
+}
+
+export const BUNDLE_STEP_LABEL: Record<string, string> = {
+  split: '拆分：家人分别承接 B / S（月费 60）',
+  whole_transfer: '整体转让：新持有人承接组合（保留 40 与号码）',
+}
+
+export const LEDGER_KIND_LABEL: Record<string, string> = {
+  prepaid: '预存',
+  deposit: '可退押金',
+  arrears: '欠费',
+  new_deposit: '新押金（新持有人另缴）',
+  refund: '退还原持有人',
+  service_resp_before: '生效前责任（原持有人）',
+  service_resp_after: '生效后责任（新使用人）',
+}
+
+export const BUNDLE_CMD_LABEL: Record<string, string> = {
+  takeover_service: '接管服务(2分钟)',
+  cancel_main_number: '注销原主号(1分钟)',
+  collect_deposit: '收取新押金(1分钟)',
+  refund_deposit: '退还原押金(1分钟)',
+}

@@ -19,6 +19,7 @@ from sqlalchemy.exc import IntegrityError
 from .config import settings
 from .db import SessionLocal
 from .routers.api import router as api_router
+from .routers.bundle_api import router as bundle_router
 from .seed import seed_if_empty
 from .services.errors import ApiError
 from .services.simulator import tick as sim_tick
@@ -34,6 +35,7 @@ app.add_middleware(
 )
 
 app.include_router(api_router)
+app.include_router(bundle_router)
 
 
 @app.exception_handler(ApiError)

@@ -6,12 +6,14 @@ import CustomerPage from './pages/CustomerPage'
 import ClerkPage from './pages/ClerkPage'
 import NetworkPage from './pages/NetworkPage'
 import ActivationPage from './pages/ActivationPage'
+import BundlePage from './pages/BundlePage'
 
 const TABS = [
   { key: 'customer', label: '① 客户申请' },
   { key: 'clerk', label: '② 营业办理' },
   { key: 'network', label: '③ 网络任务' },
   { key: 'activation', label: '④ 激活核验' },
+  { key: 'bundle', label: '⑤ 组合退出' },
 ]
 
 function SimBar() {
@@ -77,8 +79,8 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <div className="brand">
-          号卡更换与激活办理平台
-          <small>SIM Replacement & Activation · 全虚构适配器演练系统</small>
+          号卡更换与激活 · 家庭组合业务退出平台
+          <small>SIM Replacement & Home Bundle Exit · 全虚构适配器演练系统</small>
         </div>
         <nav className="tabs">
           {TABS.map((t) => (
@@ -100,6 +102,7 @@ export default function App() {
         {tab === 'clerk' && <ClerkPage me={me} />}
         {tab === 'network' && <NetworkPage me={me} />}
         {tab === 'activation' && <ActivationPage me={me} />}
+        {tab === 'bundle' && <BundlePage me={me} />}
       </main>
       <Toaster />
     </div>

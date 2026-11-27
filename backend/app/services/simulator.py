@@ -11,7 +11,7 @@ from datetime import timedelta
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..enums import CommandStatus
+from ..enums import BundleServiceStatus, CommandStatus
 from ..models import (
     CommandReceipt,
     Credential,
@@ -46,6 +46,24 @@ def adapter_execute(db: Session, cmd: NetworkCommand) -> dict:
     if cmd.fault_mode == "reject_incompatible":
         return {"outcome": "rejected", "code": "PROFILE_INCOMPATIBLE",
                 "message": "适配器注入：新配置与终端/卡 profile 不兼容（虚构）"}
+
+    if cmd.fault_mode == "reject_takeover":
+        return {"outcome": "rejected", "code": "TAKEOVER_REJECTED",
+                "message": "适配器注入：网络侧拒绝本次服务接管（虚构）"}
+
+    # ---- 组合业务退出/受让 ----
+    if cmd.kind == "takeover_service":
+        return {"outcome": "succeeded", "code": "0",
+                "message": "服务责任转移网络受理成功（虚构）"}
+    if cmd.kind == "cancel_main_number":
+        return {"outcome": "succeeded", "code": "0",
+                "message": "原主号注销成功，组合优惠终止（虚构）"}
+    if cmd.kind == "collect_deposit":
+        return {"outcome": "succeeded", "code": "0",
+                "message": "新持有人押金已收妥（虚构支付网关）"}
+    if cmd.kind == "refund_deposit":
+        return {"outcome": "succeeded", "code": "0",
+                "message": "原持有人退款已出账（虚构支付网关）"}
 
     if cmd.kind == "prepare_profile":
         if terminal and card:
@@ -162,6 +180,17 @@ def tick(db: Session, minutes: int = 1) -> dict:
         for sr in scheduled:
             _deliver_scheduled(db, sr, events)
 
+        # 1b) 组合业务场景编排：迟到取消、旧话单晚到、重复退款回执
+        from ..models import ScheduledBundleAction
+        sched_bundle = db.execute(
+            select(ScheduledBundleAction).where(
+                ScheduledBundleAction.delivered.is_(False),
+                ScheduledBundleAction.due_at_sim <= t,
+            ).with_for_update(skip_locked=True)
+        ).scalars().all()
+        for sb in sched_bundle:
+            _deliver_bundle_action(db, sb, events)
+
         # 2) 到期指令：适配器形成真实结果并尝试投递回执
         due = db.execute(
             select(NetworkCommand).where(
@@ -213,7 +242,88 @@ def tick(db: Session, minutes: int = 1) -> dict:
                           title=f"{cmd.kind} 指令结果未知，需查询原指令",
                           detail=f"指令 {cmd.command_no} 必须先查询核对。",
                           order_id=cmd.order_id)
+            if cmd.bundle_case_id is not None:
+                from .bundle_domain import recompute_case
+                from ..models import BundleExitCase
+                case = db.get(BundleExitCase, cmd.bundle_case_id)
+                if case is not None:
+                    recompute_case(db, case)
             events.append({"type": "unknown", "command_no": cmd.command_no, "kind": cmd.kind})
 
     db.flush()
     return {"now_sim": get_clock(db).now_sim.isoformat(sep=" "), "events": events}
+
+
+def _deliver_bundle_action(db: Session, sb, events: list) -> None:
+    """落地组合场景编排动作。
+
+    - late_cancellation：对已生效服务的迟到取消记录 -> 只留痕，不回滚已生效责任
+    - late_old_call_record：旧话单晚到 -> 只对原持有人可见，不转给新持有人
+    - duplicate_refund_receipt：重复退款回执 -> 忽略，不重复退款
+    """
+    from ..models import BundleExitCase, BundleLedgerEntry, BundleService, CallRecord, HomeBundle
+    from .clock import gen_no
+
+    sb.delivered = True
+    sb.delivered_at_sim = now_sim(db)
+    kind = sb.kind
+    payload = sb.payload or {}
+
+    if kind == "late_cancellation":
+        case = db.get(BundleExitCase, sb.case_id) if sb.case_id else None
+        service = db.get(BundleService, payload.get("service_id")) if payload.get("service_id") else None
+        if service is not None and service.status == BundleServiceStatus.TRANSFERRED.value \
+                and service.effective_at_sim is not None:
+            sb.applied = False
+            sb.ignore_reason = "already_effective_keep"
+            service.last_event = (service.last_event or "") + \
+                "｜收到迟到取消记录，已生效不撤销"
+            events.append({"type": "late_cancellation_ignored",
+                           "service_id": service.id,
+                           "reason": "已生效接管不可由迟到取消记录回滚"})
+        else:
+            # 尚未生效：取消记录可按普通撤回处理
+            if service is not None:
+                service.status = BundleServiceStatus.ACTIVE.value
+            sb.applied = True
+            events.append({"type": "late_cancellation_applied",
+                           "service_id": service.id if service else None})
+        return
+
+    if kind == "late_old_call_record":
+        bundle = db.get(HomeBundle, sb.bundle_id) if sb.bundle_id else None
+        rec = CallRecord(
+            bundle_id=sb.bundle_id, service_id=payload.get("service_id"),
+            msisdn=payload.get("msisdn"), caller_no=payload.get("caller_no", "旧话单"),
+            callee_no=payload.get("callee_no", ""), started_at_sim=now_sim(db),
+            duration_sec=payload.get("duration_sec", 0), amount=payload.get("amount", 0),
+            subscriber_customer_id=payload["subscriber_customer_id"],
+            visible_to_customer_id=payload["subscriber_customer_id"],  # 只给本人
+            delivered_at_sim=now_sim(db), is_late=True,
+            note="旧话单晚到：仅原持有人可见，不转给新持有人",
+        )
+        db.add(rec)
+        sb.applied = True
+        events.append({"type": "late_old_call_record", "record_id": rec.id,
+                       "visible_to_customer_id": rec.visible_to_customer_id})
+        return
+
+    if kind == "duplicate_refund_receipt":
+        case = db.get(BundleExitCase, sb.case_id) if sb.case_id else None
+        already = None
+        if case is not None:
+            already = next((e for e in db.query(BundleLedgerEntry).filter_by(
+                case_id=case.id, kind="refund").all() if e.status == "refunded"), None)
+        if already is not None:
+            sb.applied = False
+            sb.ignore_reason = "duplicate_refund_receipt_ignored"
+            events.append({"type": "duplicate_refund_receipt_ignored",
+                           "case_id": sb.case_id})
+        else:
+            sb.applied = True
+            events.append({"type": "duplicate_refund_receipt_applied", "case_id": sb.case_id})
+        return
+
+    sb.applied = False
+    sb.ignore_reason = "unknown_bundle_action"
+    events.append({"type": "bundle_action_unknown", "kind": kind})

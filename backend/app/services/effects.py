@@ -9,6 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ..enums import (
+    BUNDLE_COMMAND_KINDS,
     CardStatus,
     CommandKind,
     CommandStatus,
@@ -69,6 +70,10 @@ def apply_outcome(db: Session, cmd: NetworkCommand, outcome: dict) -> bool:
 
     if kind == CommandKind.QUERY_COMMAND:
         return _on_query(db, cmd, outcome, order)
+
+    if cmd.bundle_case_id is not None and kind in BUNDLE_COMMAND_KINDS:
+        from .bundle_effects import apply_bundle_outcome
+        return apply_bundle_outcome(db, cmd, outcome, ok, ts)
 
     if kind == CommandKind.PREPARE_PROFILE:
         _on_prepare(db, cmd, outcome, ok, ts, order)

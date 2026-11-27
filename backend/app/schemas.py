@@ -63,3 +63,58 @@ class ExchangeIn(BaseModel):
 
 class SettleIn(BaseModel):
     channel: str = "虚构支付-话费账户"
+
+
+# ---------------------------------------------------------------- 家庭组合业务
+class BundleCaseIn(BaseModel):
+    path: str  # split / whole_transfer
+    new_holder_id: int | None = None
+    # 拆分路径：{"broadband": customer_id, "secondary": customer_id}
+    service_user_ids: dict[str, int] = Field(default_factory=dict)
+
+
+class ConsentSignIn(BaseModel):
+    consent_id: int
+    agree: bool = True
+    note: str | None = None
+
+
+class ConsentWithdrawIn(BaseModel):
+    consent_id: int
+    note: str | None = None
+
+
+class ExecutePlanIn(BaseModel):
+    service_kind: str | None = None  # 为空则按计划整体执行；指定则单个
+
+
+class NewHolderVerifyIn(BaseModel):
+    id_number: str
+
+
+class DepositIn(BaseModel):
+    channel: str = "虚构支付-家庭组合"
+
+
+class ConfirmFeeIn(BaseModel):
+    entry_id: int
+    amount: int
+
+
+class BundleFaultIn(BaseModel):
+    flags: dict[str, Any] = Field(default_factory=dict)
+
+
+class ScheduleBundleIn(BaseModel):
+    kind: str
+    service_kind: str | None = None   # late_cancellation / late_old_call_record
+    delay_min: int = 3
+
+
+class QueryRefundIn(BaseModel):
+    command_id: int
+
+
+class AddUnconfirmedFeeIn(BaseModel):
+    amount: int | None = None   # 可为空表示金额未知
+    memo: str = "旧账期争议费用（金额未确认）"

@@ -14,9 +14,13 @@ from .db import Base, SessionLocal, engine
 from .enums import CardStatus, CommandKind, CommandStatus, CredentialStatus, Role, TaskAssignee, TaskStatus
 from .models import (
     BenefitLedger,
+    BundleLedgerEntry,
+    BundleService,
+    CallRecord,
     CommandReceipt,
     Credential,
     Customer,
+    HomeBundle,
     NetworkCommand,
     PhoneNumber,
     Plan,
@@ -26,6 +30,7 @@ from .models import (
     TaskItem,
     User,
 )
+from .services.bundle_domain import DEFAULT_CONTRACT
 from .services.clock import SEED_NOW
 
 
@@ -226,8 +231,102 @@ def _seed(db: Session) -> None:
         status=TaskStatus.OPEN, created_at_sim=SEED_NOW, action_hint="在营业办理台受理申请",
     ))
 
+    # ---------------- 虚构家庭组合业务（退出/受让/结清演练） ----------------
+    _seed_home_bundle(db)
+
     # 让外键顺序在 flush 时没问题
     db.flush()
 
     # 终端变量在上面创建但未使用引用，保留以便 seed 扩展
     _ = (t_huawei, t_iphone, t_old, t_watch, plan4g)
+
+
+def _seed_home_bundle(db: Session) -> None:
+    """一个虚构家庭组合：M 主号 + B 宽带 + S 家人副号，组合月费 40 元。
+
+    独立价：B=50、S=10。原持有人预存 80、可退押金 100、已确认欠费 30。
+    所有客户、合同号、账号、话单均为虚构，不接触真实运营商账户。
+    注意：这些虚构客户/服务不进入 ss_phone_numbers，避免影响换卡场景断言。
+    """
+    # 原持有人（退出一方）
+    holder = Customer(name="陈建国", id_number="110101196803151219", verified=True,
+                      contact_phone="13800001000", id_type="居民身份证(虚构)")
+    # 家人 B（宽带承接人 / 拆分路径使用人）
+    member_b = Customer(name="陈晓", id_number="110101199510203344", verified=True,
+                        contact_phone="13800002000", id_type="居民身份证(虚构)")
+    # 家人 S（副号使用人）
+    member_s = Customer(name="陈静", id_number="110101200003181226", verified=True,
+                        contact_phone="13800003000", id_type="居民身份证(虚构)")
+    # 整体受让新持有人（须接受全部后续义务并通过核验）
+    new_holder = Customer(name="周敏", id_number="110101198706244188", verified=False,
+                          contact_phone="13800004000", id_type="居民身份证(虚构)")
+    db.add_all([holder, member_b, member_s, new_holder])
+    db.flush()
+
+    for c in (holder, member_b, member_s, new_holder):
+        db.add(User(username=f"fam{c.id}", password="test1234", display_name=c.name,
+                    role=Role.CUSTOMER, customer_id=c.id, contact="家庭组合演练-虚构客户"))
+    db.flush()
+
+    contract = dict(DEFAULT_CONTRACT)
+    contract.update({
+        "original_holder_name": holder.name,
+        "rule": "主号注销后组合优惠终止；未经使用人同意不得直接关闭 B 或 S。",
+        "legal": "虚构合同，不构成真实法律或运营商账户。",
+    })
+    bundle = HomeBundle(
+        bundle_no="HB-2026-0001", contract_no="HT-HB-2026-0001",
+        name="陈家家庭通信组合", original_holder_id=holder.id,
+        new_holder_id=new_holder.id,
+        monthly_fee_bundle=contract["bundle_monthly_fee"], status="active",
+        contract_snapshot=contract, created_at_sim=SEED_NOW - timedelta(days=500),
+    )
+    db.add(bundle)
+    db.flush()
+
+    main = BundleService(
+        bundle_id=bundle.id, kind="main", label="M 主号 13800001001",
+        msisdn="13800001001", standalone_fee=0, bundle_share_fee=0,
+        current_user_id=holder.id, status="active",
+        last_event="主号由原持有人承担，组合优惠依附于此号",
+    )
+    broadband = BundleService(
+        bundle_id=bundle.id, kind="broadband", label="B 家庭宽带",
+        account_no="FBB-2026-104", standalone_fee=contract["standalone_broadband"],
+        bundle_share_fee=25, current_user_id=holder.id, status="active",
+        last_event="宽带仍由原持有人承担；独立价 50/月",
+    )
+    secondary = BundleService(
+        bundle_id=bundle.id, kind="secondary", label="S 家人副号 13800003001",
+        msisdn="13800003001", standalone_fee=contract["standalone_secondary"],
+        bundle_share_fee=15, current_user_id=holder.id, status="active",
+        last_event="副号仍由原持有人承担；独立价 10/月",
+    )
+    db.add_all([main, broadband, secondary])
+    db.flush()
+
+    # 旧费用台账：预存 80 / 押金 100 / 已确认欠费 30
+    for kind, amount, memo in [
+        ("prepaid", contract["prepaid_amount"], "原账户预存"),
+        ("deposit", contract["old_deposit_amount"], "原账户可退押金"),
+        ("arrears", contract["confirmed_arrears"], "已确认欠费（从退款中扣除）"),
+    ]:
+        db.add(BundleLedgerEntry(
+            bundle_id=bundle.id, case_id=None, kind=kind, amount=amount,
+            status="recorded" if kind != "arrears" else "confirmed",
+            owner_customer_id=holder.id, scope="old", memo=memo, created_at_sim=SEED_NOW,
+        ))
+
+    # 旧话单（用户名下，仅本人可见；新持有人不应看到）
+    for i in range(3):
+        db.add(CallRecord(
+            bundle_id=bundle.id, service_id=main.id,
+            msisdn="13800001001", caller_no="13800001001", callee_no="13900001111",
+            started_at_sim=SEED_NOW - timedelta(days=6 + i),
+            duration_sec=180 + i * 60, amount=0,
+            subscriber_customer_id=holder.id, visible_to_customer_id=holder.id,
+            delivered_at_sim=SEED_NOW - timedelta(days=6 + i),
+            is_late=False, note="旧账期历史通话（虚构）",
+        ))
+
+    db.flush()

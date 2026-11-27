@@ -7,6 +7,8 @@ const ACCOUNTS = [
   { username: 'clerk01', password: 'test1234', title: '营业员 王岚', who: '营业受理 / 身份核验 / 分卡 / 库存' },
   { username: 'net01', password: 'test1234', title: '网络办理员 陈工', who: '准备 / 停旧 / 启新 / 查询 / 模拟钟' },
   { username: '13900001111', password: 'test1234', title: '客户 李明（13900001111）', who: '提交申请 / 核验 / 确认 / 结清' },
+  { username: 'fam8', password: 'test1234', title: '组合原持有人 陈建国', who: '发起/签署退出 · 旧话单与结清' },
+  { username: 'fam9', password: 'test1234', title: '组合家人 陈晓（宽带承接人）', who: '签署 B 受让 · 看生效后责任' },
 ]
 
 export default function Login({ onLogin }: { onLogin: (u: any) => void }) {

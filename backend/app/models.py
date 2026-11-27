@@ -238,7 +238,10 @@ class NetworkCommand(Base):
     command_no: Mapped[str] = mapped_column(String(40), unique=True, index=True)
     idempotency_key: Mapped[str] = mapped_column(String(80), unique=True)
     order_id: Mapped[int | None] = mapped_column(ForeignKey("ss_replace_orders.id"), nullable=True, index=True)
-    number_id: Mapped[int] = mapped_column(ForeignKey("ss_phone_numbers.id"), index=True)
+    # 组合业务指令挂到退出案上（与换卡单互斥，二者都可为空）
+    bundle_case_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    bundle_service_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    number_id: Mapped[int | None] = mapped_column(ForeignKey("ss_phone_numbers.id"), nullable=True, index=True)
     credential_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     relates_to_id: Mapped[int | None] = mapped_column(ForeignKey("ss_network_commands.id"), nullable=True)
 
@@ -358,3 +361,167 @@ class SimClock(Base):
     now_sim: Mapped[datetime] = mapped_column(DateTime)
     auto: Mapped[bool] = mapped_column(Boolean, default=False)
     seq: Mapped[int] = mapped_column(Integer, default=0)  # 单号序列
+
+
+# ================================================================ 家庭组合业务
+# 说明：组合(Bundle) 不是号码/卡的替代身份，而是一份“服务责任合同”。
+# M 主号 / B 宽带 / S 家人副号 分别记录在 ss_bundle_services，可独立承接或整体转让。
+# 所有客户、合同、服务、话单、金额均为虚构，不接触任何真实运营商账户。
+
+
+class HomeBundle(Base):
+    """家庭组合合同：例 M 主号 + B 宽带 + S 副号，组合月费 40 元。"""
+
+    __tablename__ = "ss_home_bundles"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    bundle_no: Mapped[str] = mapped_column(String(32), unique=True, index=True)
+    contract_no: Mapped[str] = mapped_column(String(40), unique=True)
+    name: Mapped[str] = mapped_column(String(64))
+    original_holder_id: Mapped[int] = mapped_column(ForeignKey("ss_customers.id"), index=True)
+    new_holder_id: Mapped[int | None] = mapped_column(ForeignKey("ss_customers.id"), nullable=True)
+    monthly_fee_bundle: Mapped[int] = mapped_column(Integer, default=40)  # 整体保留的组合月费
+    status: Mapped[str] = mapped_column(String(24), default="active")  # active/exiting/closed
+    # 合同快照：服务清单、独立价、规则文本（含“主号注销后优惠终止”）
+    contract_snapshot: Mapped[dict] = mapped_column(JSON, default=dict)
+    created_at_sim: Mapped[datetime] = mapped_column(DateTime)
+
+
+class BundleService(Base):
+    """组合内一项服务：主号/宽带/副号，各自记录当前责任人与生效使用人。"""
+
+    __tablename__ = "ss_bundle_services"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    bundle_id: Mapped[int] = mapped_column(ForeignKey("ss_home_bundles.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(16), index=True)   # main/broadband/secondary
+    label: Mapped[str] = mapped_column(String(64))
+    msisdn: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    account_no: Mapped[str | None] = mapped_column(String(40), nullable=True)  # 宽带账号等
+    standalone_fee: Mapped[int] = mapped_column(Integer, default=0)  # 拆开后的独立月费
+    bundle_share_fee: Mapped[int] = mapped_column(Integer, default=0)  # 组合内的分摊份额
+    # 当前在合同上承担该服务义务的人（原持有人或已生效新使用人）
+    current_user_id: Mapped[int] = mapped_column(ForeignKey("ss_customers.id"), index=True)
+    effective_user_id: Mapped[int | None] = mapped_column(
+        ForeignKey("ss_customers.id"), nullable=True)
+    status: Mapped[str] = mapped_column(String(24), default="active", index=True)
+    effective_at_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    # 该服务最近一次接管/注销对应的退出案与指令
+    case_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    takeover_command_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    last_event: Mapped[str | None] = mapped_column(String(255), nullable=True)
+
+
+class BundleExitCase(Base):
+    """组合退出案：拆分(split) 或 整体转让(whole_transfer)。"""
+
+    __tablename__ = "ss_bundle_exit_cases"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    case_no: Mapped[str] = mapped_column(String(32), unique=True, index=True)
+    bundle_id: Mapped[int] = mapped_column(ForeignKey("ss_home_bundles.id"), index=True)
+    path: Mapped[str] = mapped_column(String(24))  # split / whole_transfer
+    status: Mapped[str] = mapped_column(String(32), default="consent_pending", index=True)
+    original_holder_id: Mapped[int] = mapped_column(ForeignKey("ss_customers.id"))
+    # 整体转让的新持有人；拆分路径每个服务另有各自使用人（见 consent）
+    new_holder_id: Mapped[int | None] = mapped_column(
+        ForeignKey("ss_customers.id"), nullable=True)
+    # 押金缴纳人（拆分由宽带承接人、整体由新持有人）
+    deposit_payer_id: Mapped[int | None] = mapped_column(
+        ForeignKey("ss_customers.id"), nullable=True)
+    verified_new_holder: Mapped[bool] = mapped_column(Boolean, default=False)
+
+    dependency_report: Mapped[dict] = mapped_column(JSON, default=dict)
+    plan: Mapped[dict] = mapped_column(JSON, default=dict)
+    fee_summary: Mapped[dict] = mapped_column(JSON, default=dict)
+    review_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    flags: Mapped[dict] = mapped_column(JSON, default=dict)  # 故障/演练注入
+    created_at_sim: Mapped[datetime] = mapped_column(DateTime)
+    main_cancelled_at_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    main_handled_at_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    completed_at_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    withdrawn_at_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class BundleConsent(Base):
+    """受让确认：原持有人退出同意、逐个服务使用人同意、整体新持有人同意。"""
+
+    __tablename__ = "ss_bundle_consents"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    case_id: Mapped[int] = mapped_column(ForeignKey("ss_bundle_exit_cases.id"), index=True)
+    role: Mapped[str] = mapped_column(String(24))   # original_holder/service_user/new_holder
+    service_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    party_customer_id: Mapped[int] = mapped_column(ForeignKey("ss_customers.id"))
+    decision: Mapped[str] = mapped_column(String(16), default="pending")  # pending/agreed/declined/withdrawn
+    signed_at_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    decided_at_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    withdrawn_at_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    # 该同意覆盖的服务集合（整体转让须覆盖全部服务，防止跳过受让范围）
+    covered_service_ids: Mapped[list] = mapped_column(JSON, default=list)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class BundleLedgerEntry(Base):
+    """组合新旧费用台账：预存/押金/欠费/新押金/退款，按实际生效划分责任。"""
+
+    __tablename__ = "ss_bundle_ledger"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    bundle_id: Mapped[int] = mapped_column(ForeignKey("ss_home_bundles.id"), index=True)
+    case_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    kind: Mapped[str] = mapped_column(String(24), index=True)
+    # prepaid/deposit/arrears/arrears_unconfirmed/new_deposit/refund/
+    # service_resp_before/service_resp_after
+    amount: Mapped[int | None] = mapped_column(Integer, nullable=True)  # 未确认金额为 NULL，绝不能填 0
+    status: Mapped[str] = mapped_column(String(24), default="recorded", index=True)
+    owner_customer_id: Mapped[int | None] = mapped_column(
+        ForeignKey("ss_customers.id"), nullable=True)  # 谁承担这笔
+    service_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    scope: Mapped[str] = mapped_column(String(16), default="old")  # old/new/both
+    effective_from_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    effective_to_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    related_command_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    memo: Mapped[str] = mapped_column(String(255), default="")
+    created_at_sim: Mapped[datetime] = mapped_column(DateTime)
+    settled_at_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class CallRecord(Base):
+    """虚构话单：旧话单只对原持有人可见；新持有人不会看到旧用户话单。"""
+
+    __tablename__ = "ss_call_records"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    bundle_id: Mapped[int] = mapped_column(ForeignKey("ss_home_bundles.id"), index=True)
+    service_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    msisdn: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    caller_no: Mapped[str] = mapped_column(String(32))
+    callee_no: Mapped[str] = mapped_column(String(32))
+    started_at_sim: Mapped[datetime] = mapped_column(DateTime, index=True)
+    duration_sec: Mapped[int] = mapped_column(Integer, default=0)
+    amount: Mapped[int] = mapped_column(Integer, default=0)
+    subscriber_customer_id: Mapped[int] = mapped_column(ForeignKey("ss_customers.id"))
+    visible_to_customer_id: Mapped[int | None] = mapped_column(
+        ForeignKey("ss_customers.id"), nullable=True)  # 仅本人可见；旧话单不转给新持有人
+    delivered_at_sim: Mapped[datetime] = mapped_column(DateTime)
+    is_late: Mapped[bool] = mapped_column(Boolean, default=False)
+    note: Mapped[str] = mapped_column(String(255), default="")
+
+
+class ScheduledBundleAction(Base):
+    """组合场景编排：迟到取消记录、旧话单晚到、重复退款回执等。"""
+
+    __tablename__ = "ss_scheduled_bundle_actions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    bundle_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    case_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    due_at_sim: Mapped[datetime] = mapped_column(DateTime, index=True)
+    kind: Mapped[str] = mapped_column(String(40))
+    payload: Mapped[dict] = mapped_column(JSON, default=dict)
+    delivered: Mapped[bool] = mapped_column(Boolean, default=False, index=True)
+    delivered_at_sim: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    applied: Mapped[bool] = mapped_column(Boolean, default=False)
+    ignore_reason: Mapped[str | None] = mapped_column(String(255), nullable=True)

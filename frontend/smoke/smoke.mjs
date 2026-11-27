@@ -1356,7 +1356,7 @@ var require_react_development = __commonJS({
           }
           return dispatcher.useContext(Context);
         }
-        function useState8(initialState) {
+        function useState9(initialState) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useState(initialState);
         }
@@ -1368,7 +1368,7 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useRef(initialValue);
         }
-        function useEffect4(create, deps) {
+        function useEffect5(create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useEffect(create, deps);
         }
@@ -1384,7 +1384,7 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useCallback(callback, deps);
         }
-        function useMemo2(create, deps) {
+        function useMemo3(create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useMemo(create, deps);
         }
@@ -2151,15 +2151,15 @@ var require_react_development = __commonJS({
         exports.useContext = useContext;
         exports.useDebugValue = useDebugValue;
         exports.useDeferredValue = useDeferredValue;
-        exports.useEffect = useEffect4;
+        exports.useEffect = useEffect5;
         exports.useId = useId;
         exports.useImperativeHandle = useImperativeHandle;
         exports.useInsertionEffect = useInsertionEffect;
         exports.useLayoutEffect = useLayoutEffect;
-        exports.useMemo = useMemo2;
+        exports.useMemo = useMemo3;
         exports.useReducer = useReducer;
         exports.useRef = useRef2;
-        exports.useState = useState8;
+        exports.useState = useState9;
         exports.useSyncExternalStore = useSyncExternalStore;
         exports.useTransition = useTransition;
         exports.version = ReactVersion;
@@ -9518,9 +9518,9 @@ var require_react_dom_development = __commonJS({
         if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ !== "undefined" && typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart === "function") {
           __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(new Error());
         }
-        var React9 = require_react();
+        var React10 = require_react();
         var Scheduler = require_scheduler();
-        var ReactSharedInternals = React9.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+        var ReactSharedInternals = React10.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
         var suppressWarning = false;
         function setSuppressWarning(newSuppressWarning) {
           {
@@ -9569,7 +9569,7 @@ var require_react_dom_development = __commonJS({
         var HostPortal = 4;
         var HostComponent = 5;
         var HostText = 6;
-        var Fragment3 = 7;
+        var Fragment4 = 7;
         var Mode = 8;
         var ContextConsumer = 9;
         var ContextProvider = 10;
@@ -10725,7 +10725,7 @@ var require_react_dom_development = __commonJS({
               return "DehydratedFragment";
             case ForwardRef:
               return getWrappedName$1(type, type.render, "ForwardRef");
-            case Fragment3:
+            case Fragment4:
               return "Fragment";
             case HostComponent:
               return type;
@@ -11125,7 +11125,7 @@ var require_react_dom_development = __commonJS({
           {
             if (props.value == null) {
               if (typeof props.children === "object" && props.children !== null) {
-                React9.Children.forEach(props.children, function(child) {
+                React10.Children.forEach(props.children, function(child) {
                   if (child == null) {
                     return;
                   }
@@ -19108,7 +19108,7 @@ var require_react_dom_development = __commonJS({
             }
           }
           function updateFragment2(returnFiber, current2, fragment, lanes, key) {
-            if (current2 === null || current2.tag !== Fragment3) {
+            if (current2 === null || current2.tag !== Fragment4) {
               var created = createFiberFromFragment(fragment, returnFiber.mode, lanes, key);
               created.return = returnFiber;
               return created;
@@ -19511,7 +19511,7 @@ var require_react_dom_development = __commonJS({
               if (child.key === key) {
                 var elementType = element.type;
                 if (elementType === REACT_FRAGMENT_TYPE) {
-                  if (child.tag === Fragment3) {
+                  if (child.tag === Fragment4) {
                     deleteRemainingChildren(returnFiber, child.sibling);
                     var existing = useFiber(child, element.props.children);
                     existing.return = returnFiber;
@@ -24986,7 +24986,7 @@ var require_react_dom_development = __commonJS({
               var _resolvedProps2 = workInProgress2.elementType === type ? _unresolvedProps2 : resolveDefaultProps(type, _unresolvedProps2);
               return updateForwardRef(current2, workInProgress2, type, _resolvedProps2, renderLanes2);
             }
-            case Fragment3:
+            case Fragment4:
               return updateFragment(current2, workInProgress2, renderLanes2);
             case Mode:
               return updateMode(current2, workInProgress2, renderLanes2);
@@ -25258,7 +25258,7 @@ var require_react_dom_development = __commonJS({
             case SimpleMemoComponent:
             case FunctionComponent:
             case ForwardRef:
-            case Fragment3:
+            case Fragment4:
             case Mode:
             case Profiler:
             case ContextConsumer:
@@ -29509,7 +29509,7 @@ var require_react_dom_development = __commonJS({
           return fiber;
         }
         function createFiberFromFragment(elements, mode, lanes, key) {
-          var fiber = createFiber(Fragment3, elements, key, mode);
+          var fiber = createFiber(Fragment4, elements, key, mode);
           fiber.lanes = lanes;
           return fiber;
         }
@@ -31158,9 +31158,9 @@ var require_react_dom_test_utils_development = __commonJS({
     if (process.env.NODE_ENV !== "production") {
       (function() {
         "use strict";
-        var React9 = require_react();
+        var React10 = require_react();
         var ReactDOM = require_react_dom();
-        var ReactSharedInternals = React9.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+        var ReactSharedInternals = React10.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
         function warn(format) {
           {
             {
@@ -31833,7 +31833,7 @@ var require_react_dom_test_utils_development = __commonJS({
         var getFiberCurrentPropsFromNode = EventInternals[2];
         var enqueueStateRestore = EventInternals[3];
         var restoreStateIfNeeded = EventInternals[4];
-        var reactAct = React9.unstable_act;
+        var reactAct = React10.unstable_act;
         function Event2(suffix) {
         }
         var hasWarnedAboutDeprecatedMockComponent = false;
@@ -31904,16 +31904,16 @@ var require_react_dom_test_utils_development = __commonJS({
           return ReactDOM.render(element, div);
         }
         function isElement(element) {
-          return React9.isValidElement(element);
+          return React10.isValidElement(element);
         }
         function isElementOfType(inst, convenienceConstructor) {
-          return React9.isValidElement(inst) && inst.type === convenienceConstructor;
+          return React10.isValidElement(inst) && inst.type === convenienceConstructor;
         }
         function isDOMComponent(inst) {
           return !!(inst && inst.nodeType === ELEMENT_NODE && inst.tagName);
         }
         function isDOMComponentElement(inst) {
-          return !!(inst && React9.isValidElement(inst) && !!inst.tagName);
+          return !!(inst && React10.isValidElement(inst) && !!inst.tagName);
         }
         function isCompositeComponent(inst) {
           if (isDOMComponent(inst)) {
@@ -32004,7 +32004,7 @@ var require_react_dom_test_utils_development = __commonJS({
           }
           mockTagName = mockTagName || module2.mockTagName || "div";
           module2.prototype.render.mockImplementation(function() {
-            return React9.createElement(mockTagName, null, this.props.children);
+            return React10.createElement(mockTagName, null, this.props.children);
           });
           return this;
         }
@@ -32163,7 +32163,7 @@ var require_react_dom_test_utils_development = __commonJS({
         var directDispatchEventTypes = /* @__PURE__ */ new Set(["mouseEnter", "mouseLeave", "pointerEnter", "pointerLeave"]);
         function makeSimulator(eventType) {
           return function(domNode, eventData) {
-            if (React9.isValidElement(domNode)) {
+            if (React10.isValidElement(domNode)) {
               throw new Error("TestUtils.Simulate expected a DOM node as the first argument but received a React element. Pass the DOM node you wish to simulate the event on instead. Note that TestUtils.Simulate will not work if you are using shallow rendering.");
             }
             if (isCompositeComponent(domNode)) {
@@ -32275,7 +32275,7 @@ var require_react_jsx_runtime_development = __commonJS({
     if (process.env.NODE_ENV !== "production") {
       (function() {
         "use strict";
-        var React9 = require_react();
+        var React10 = require_react();
         var REACT_ELEMENT_TYPE = Symbol.for("react.element");
         var REACT_PORTAL_TYPE = Symbol.for("react.portal");
         var REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
@@ -32301,7 +32301,7 @@ var require_react_jsx_runtime_development = __commonJS({
           }
           return null;
         }
-        var ReactSharedInternals = React9.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+        var ReactSharedInternals = React10.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
         function error(format) {
           {
             {
@@ -33151,11 +33151,11 @@ var require_react_jsx_runtime_development = __commonJS({
             return jsxWithValidation(type, props, key, false);
           }
         }
-        var jsx10 = jsxWithValidationDynamic;
-        var jsxs10 = jsxWithValidationStatic;
+        var jsx11 = jsxWithValidationDynamic;
+        var jsxs11 = jsxWithValidationStatic;
         exports.Fragment = REACT_FRAGMENT_TYPE;
-        exports.jsx = jsx10;
-        exports.jsxs = jsxs10;
+        exports.jsx = jsx11;
+        exports.jsxs = jsxs11;
       })();
     }
   }
@@ -33174,13 +33174,13 @@ var require_jsx_runtime = __commonJS({
 });
 
 // smoke/smoke.tsx
-var import_react8 = __toESM(require_react(), 1);
+var import_react9 = __toESM(require_react(), 1);
 var import_client = __toESM(require_client(), 1);
 var import_test_utils = __toESM(require_test_utils(), 1);
 import { JSDOM } from "jsdom";
 
 // src/App.tsx
-var import_react7 = __toESM(require_react(), 1);
+var import_react8 = __toESM(require_react(), 1);
 
 // src/api.ts
 var TOKEN_KEY = "simswap_token";
@@ -33298,7 +33298,9 @@ var ACCOUNTS = [
   { username: "admin", password: "admin123", title: "\u7CFB\u7EDF\u7BA1\u7406\u5458\uFF08\u5168\u89D2\u8272\u6743\u9650\uFF0C\u63A8\u8350\u6F14\u793A\uFF09", who: "admin" },
   { username: "clerk01", password: "test1234", title: "\u8425\u4E1A\u5458 \u738B\u5C9A", who: "\u8425\u4E1A\u53D7\u7406 / \u8EAB\u4EFD\u6838\u9A8C / \u5206\u5361 / \u5E93\u5B58" },
   { username: "net01", password: "test1234", title: "\u7F51\u7EDC\u529E\u7406\u5458 \u9648\u5DE5", who: "\u51C6\u5907 / \u505C\u65E7 / \u542F\u65B0 / \u67E5\u8BE2 / \u6A21\u62DF\u949F" },
-  { username: "13900001111", password: "test1234", title: "\u5BA2\u6237 \u674E\u660E\uFF0813900001111\uFF09", who: "\u63D0\u4EA4\u7533\u8BF7 / \u6838\u9A8C / \u786E\u8BA4 / \u7ED3\u6E05" }
+  { username: "13900001111", password: "test1234", title: "\u5BA2\u6237 \u674E\u660E\uFF0813900001111\uFF09", who: "\u63D0\u4EA4\u7533\u8BF7 / \u6838\u9A8C / \u786E\u8BA4 / \u7ED3\u6E05" },
+  { username: "fam8", password: "test1234", title: "\u7EC4\u5408\u539F\u6301\u6709\u4EBA \u9648\u5EFA\u56FD", who: "\u53D1\u8D77/\u7B7E\u7F72\u9000\u51FA \xB7 \u65E7\u8BDD\u5355\u4E0E\u7ED3\u6E05" },
+  { username: "fam9", password: "test1234", title: "\u7EC4\u5408\u5BB6\u4EBA \u9648\u6653\uFF08\u5BBD\u5E26\u627F\u63A5\u4EBA\uFF09", who: "\u7B7E\u7F72 B \u53D7\u8BA9 \xB7 \u770B\u751F\u6548\u540E\u8D23\u4EFB" }
 ];
 function Login({ onLogin }) {
   const [username, setUsername] = (0, import_react2.useState)("admin");
@@ -33448,6 +33450,62 @@ function fmtFull(s) {
   if (!s) return "\u2014";
   return s.replace("T", " ").slice(0, 16);
 }
+var BUNDLE_STATUS_META = {
+  active: { label: "\u5728\u670D\u52A1", tone: "green" },
+  exiting: { label: "\u9000\u51FA\u4E2D", tone: "amber" },
+  closed: { label: "\u5DF2\u5173\u95ED", tone: "gray" }
+};
+var CASE_STATUS_META = {
+  consent_pending: { label: "\u5F85\u53D7\u8BA9\u786E\u8BA4", tone: "amber" },
+  plan_ready: { label: "\u8BA1\u5212\u5C31\u7EEA", tone: "blue" },
+  executing: { label: "\u7F51\u7EDC\u6267\u884C\u4E2D", tone: "blue" },
+  takeover_blocked: { label: "\u63A5\u7BA1\u53D7\u963B", tone: "red" },
+  services_ready: { label: "\u670D\u52A1\u5DF2\u4EA4\u63A5\xB7\u5F85\u5904\u7406\u4E3B\u53F7", tone: "teal" },
+  main_cancelled: { label: "\u4E3B\u53F7\u5DF2\u6CE8\u9500", tone: "teal" },
+  settlement_pending: { label: "\u5F85\u7ED3\u7B97", tone: "amber" },
+  fee_review_required: { label: "\u65E7\u8D39\u5F85\u6838", tone: "red" },
+  refund_unknown: { label: "\u9000\u6B3E\u7ED3\u679C\u672A\u77E5", tone: "red" },
+  completed: { label: "\u5DF2\u529E\u7ED3", tone: "green" },
+  withdrawn: { label: "\u5DF2\u64A4\u56DE", tone: "gray" }
+};
+var SERVICE_STATUS_META = {
+  active: { label: "\u4ECD\u7531\u539F\u6301\u6709\u4EBA\u627F\u62C5", tone: "amber" },
+  takeover_pending: { label: "\u5F85\u63A5\u7BA1", tone: "gray" },
+  takeover_in_progress: { label: "\u63A5\u7BA1\u5904\u7406\u4E2D", tone: "blue" },
+  takeover_failed: { label: "\u63A5\u7BA1\u88AB\u62D2", tone: "red" },
+  transferred: { label: "\u5DF2\u751F\u6548\xB7\u8D23\u4EFB\u5DF2\u8F6C\u79FB", tone: "green" },
+  cancelled: { label: "\u5DF2\u6CE8\u9500", tone: "gray" }
+};
+var CONSENT_ROLE_LABEL = {
+  original_holder: "\u539F\u6301\u6709\u4EBA\u9000\u51FA\u540C\u610F",
+  service_user: "\u670D\u52A1\u4F7F\u7528\u4EBA\u53D7\u8BA9",
+  new_holder: "\u6574\u4F53\u53D7\u8BA9\u65B0\u6301\u6709\u4EBA"
+};
+var CONSENT_DECISION_META = {
+  pending: { label: "\u5F85\u7B7E\u7F72", tone: "amber" },
+  agreed: { label: "\u5DF2\u7B7E\u7F72\u540C\u610F", tone: "green" },
+  declined: { label: "\u5DF2\u62D2\u7EDD", tone: "red" },
+  withdrawn: { label: "\u5DF2\u64A4\u56DE", tone: "gray" }
+};
+var BUNDLE_STEP_LABEL = {
+  split: "\u62C6\u5206\uFF1A\u5BB6\u4EBA\u5206\u522B\u627F\u63A5 B / S\uFF08\u6708\u8D39 60\uFF09",
+  whole_transfer: "\u6574\u4F53\u8F6C\u8BA9\uFF1A\u65B0\u6301\u6709\u4EBA\u627F\u63A5\u7EC4\u5408\uFF08\u4FDD\u7559 40 \u4E0E\u53F7\u7801\uFF09"
+};
+var LEDGER_KIND_LABEL = {
+  prepaid: "\u9884\u5B58",
+  deposit: "\u53EF\u9000\u62BC\u91D1",
+  arrears: "\u6B20\u8D39",
+  new_deposit: "\u65B0\u62BC\u91D1\uFF08\u65B0\u6301\u6709\u4EBA\u53E6\u7F34\uFF09",
+  refund: "\u9000\u8FD8\u539F\u6301\u6709\u4EBA",
+  service_resp_before: "\u751F\u6548\u524D\u8D23\u4EFB\uFF08\u539F\u6301\u6709\u4EBA\uFF09",
+  service_resp_after: "\u751F\u6548\u540E\u8D23\u4EFB\uFF08\u65B0\u4F7F\u7528\u4EBA\uFF09"
+};
+var BUNDLE_CMD_LABEL = {
+  takeover_service: "\u63A5\u7BA1\u670D\u52A1(2\u5206\u949F)",
+  cancel_main_number: "\u6CE8\u9500\u539F\u4E3B\u53F7(1\u5206\u949F)",
+  collect_deposit: "\u6536\u53D6\u65B0\u62BC\u91D1(1\u5206\u949F)",
+  refund_deposit: "\u9000\u8FD8\u539F\u62BC\u91D1(1\u5206\u949F)"
+};
 
 // src/components/OrderDetail.tsx
 var import_react3 = __toESM(require_react(), 1);
@@ -34472,17 +34530,845 @@ function ActivationPage({ me }) {
   ] });
 }
 
-// src/App.tsx
+// src/pages/BundlePage.tsx
+var import_react7 = __toESM(require_react(), 1);
 var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
+function Money({ v }) {
+  if (v === null) return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "badge red", children: "\u5F85\u6838" });
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("b", { children: [
+    "\xA5",
+    v
+  ] });
+}
+function BundlePage({ me }) {
+  const isStaff = me?.role !== "customer";
+  const [bundleId, setBundleId] = (0, import_react7.useState)(null);
+  const [caseId, setCaseId] = (0, import_react7.useState)(null);
+  const [busy, setBusy] = (0, import_react7.useState)(false);
+  const { data: listData, reload: reloadList } = usePoll(() => get("/bundles"), [], 5e3);
+  const bundles = listData?.items || [];
+  (0, import_react7.useEffect)(() => {
+    if (bundleId === null && bundles.length) setBundleId(bundles[0].id);
+  }, [bundles.length]);
+  const { data: detail, reload: reloadDetail } = usePoll(
+    () => bundleId ? get(`/bundles/${bundleId}`) : Promise.resolve(null),
+    [bundleId],
+    2500
+  );
+  const { data: cdata, reload: reloadCase } = usePoll(
+    () => caseId ? get(`/bundles/cases/${caseId}`) : Promise.resolve(null),
+    [caseId],
+    2e3
+  );
+  const { data: custData } = usePoll(() => get("/bundles/customers"), [], 3e4);
+  const customers = custData?.items || [];
+  (0, import_react7.useEffect)(() => {
+    if (detail?.active_case_id && caseId === null) setCaseId(detail.active_case_id);
+  }, [detail?.active_case_id]);
+  const refresh = () => {
+    reloadList();
+    reloadDetail();
+    reloadCase();
+  };
+  async function run(p, msg) {
+    setBusy(true);
+    try {
+      await runAction(p, msg);
+    } catch {
+    } finally {
+      setBusy(false);
+      refresh();
+    }
+  }
+  const [path, setPath] = (0, import_react7.useState)("split");
+  const [svcB, setSvcB] = (0, import_react7.useState)(0);
+  const [svcS, setSvcS] = (0, import_react7.useState)(0);
+  const [newHolder, setNewHolder] = (0, import_react7.useState)(0);
+  (0, import_react7.useEffect)(() => {
+    if (!svcB && customers.length) {
+      const chenXiao = customers.find((c) => c.name === "\u9648\u6653") || customers[1];
+      const chenJing = customers.find((c) => c.name === "\u9648\u9759") || customers[2];
+      setSvcB(chenXiao?.id || 0);
+      setSvcS(chenJing?.id || 0);
+      setNewHolder(customers.find((c) => c.name === "\u5468\u654F")?.id || 0);
+    }
+  }, [customers.length]);
+  if (!detail) return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "panel", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Empty, { text: "\u52A0\u8F7D\u7EC4\u5408\u4E1A\u52A1\u4E2D\u2026" }) });
+  const b = detail;
+  const fs = b.fee_summary || {};
+  const cs = cdata;
+  const caseStatus = cs?.status;
+  async function createCase() {
+    const body = { path };
+    if (path === "split") body.service_user_ids = { broadband: svcB, secondary: svcS };
+    else body.new_holder_id = newHolder;
+    const c = await runAction(post(`/bundles/${b.id}/cases`, body), "\u5DF2\u521B\u5EFA\u9000\u51FA\u6848\uFF0C\u8BF7\u6536\u96C6\u53D7\u8BA9\u786E\u8BA4");
+    if (c?.id) setCaseId(c.id);
+    refresh();
+  }
+  const dependents = (b.services || []).filter((s) => s.status !== "transferred" && s.status !== "cancelled");
+  const oldHolder = b.original_holder;
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "hero-note", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: "\u5BB6\u5EAD\u7EC4\u5408\u4E1A\u52A1\u9000\u51FA" }),
+      "\uFF1AM \u4E3B\u53F7 + B \u5BBD\u5E26 + S \u5BB6\u4EBA\u526F\u53F7\uFF0C\u7EC4\u5408\u6BCF\u6708 ",
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: "40 \u5143" }),
+      "\uFF08\u72EC\u7ACB\u4EF7 B=50\u3001S=10\uFF09\u3002 \u89C4\u5219\uFF1A",
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: "\u4E3B\u53F7\u6CE8\u9500\u540E\u7EC4\u5408\u4F18\u60E0\u7EC8\u6B62" }),
+      "\uFF0C\u4F46",
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: "\u672A\u7ECF\u4F7F\u7528\u8005\u540C\u610F\u4E0D\u5F97\u76F4\u63A5\u5173\u95ED B \u6216 S" }),
+      "\u3002 \u4E24\u6761\u8DEF\u5F84\u90FD\u80FD\u8BA9\u539F\u6301\u6709\u4EBA\u9000\u51FA\u4E14\u5BB6\u4EBA B/S \u6301\u7EED\u2014\u2014",
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: "\u62C6\u5206" }),
+      "\uFF1A\u5BB6\u4EBA\u5206\u522B\u627F\u63A5 B/S\uFF0C\u539F\u4E3B\u53F7\u771F\u6B63\u6CE8\u9500\u3001\u8D23\u4EFB\u5206\u5F00\uFF0C\u5BB6\u4EBA\u8D39\u7528\u53D8 60\uFF1B",
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: "\u6574\u4F53\u8F6C\u8BA9" }),
+      "\uFF1A\u65B0\u6301\u6709\u4EBA\u540C\u610F\u540E\u6574\u4F53\u627F\u63A5\uFF0C\u4FDD\u7559 40 \u7EC4\u5408\u4E0E\u53F7\u7801\uFF0C\u4F46\u987B\u63A5\u53D7\u5168\u90E8\u540E\u7EED\u4E49\u52A1\u5E76\u901A\u8FC7\u6838\u9A8C\u3002 \u5FC5\u987B\u5148\u8BA9 B/S \u63A5\u7BA1\u6210\u529F\uFF0C\u65E7\u8D26\u6237\u624D\u505C\u6B62\u627F\u62C5\u65B0\u4E49\u52A1\uFF1B\u4E0D\u80FD\u4EC5\u6539\u8D26\u9762\u6301\u6709\u4EBA\u3002"
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-title", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("h3", { children: [
+          b.name,
+          " \xB7 ",
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "mono", children: b.contract_no })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Badge, { meta: BUNDLE_STATUS_META, code: b.status }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "tiny", children: [
+          "\u539F\u6301\u6709\u4EBA\uFF1A",
+          oldHolder?.name,
+          "\uFF08#",
+          oldHolder?.id,
+          "\uFF09\xB7 \u7EC4\u5408\u6708\u8D39 \xA5",
+          b.monthly_fee_bundle
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "grid cols-3", children: ["main", "broadband", "secondary"].map((kind) => {
+        const s = b.services.find((x) => x.kind === kind);
+        if (!s) return null;
+        return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "stat", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "l", children: s.label }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { style: { margin: "4px 0" }, children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Badge, { meta: SERVICE_STATUS_META, code: s.status }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "tiny", children: [
+            "\u72EC\u7ACB\u4EF7 \xA5",
+            s.standalone_fee,
+            "/\u6708",
+            kind !== "main" ? ` \xB7 \u7EC4\u5408\u5185\u5206\u644A \xA5${s.bundle_share_fee}` : ""
+          ] }),
+          s.effective_user_id && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "tiny", children: [
+            "\u751F\u6548\u4F7F\u7528\u4EBA #",
+            s.effective_user_id,
+            " \xB7 ",
+            fmtDT(s.effective_at_sim)
+          ] }),
+          s.last_event && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "tiny", style: { marginTop: 4 }, children: s.last_event })
+        ] }, s.id);
+      }) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-title", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "\u4ECD\u4F9D\u8D56\u539F\u6301\u6709\u4EBA\u7684\u670D\u52A1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "sub", children: "\u8FD9\u4E9B\u670D\u52A1\u5728\u4EA4\u63A5\u6210\u529F\u524D\u4ECD\u6302\u5728\u65E7\u8D26\u6237\uFF1B\u4E0D\u80FD\u4EC5\u6539\u8D26\u9762\u6301\u6709\u4EBA" })
+      ] }),
+      dependents.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "alert green", children: "\u5168\u90E8\u670D\u52A1\u5DF2\u5B8C\u6210\u4EA4\u63A5\uFF0C\u539F\u6301\u6709\u4EBA\u53EF\u9000\u51FA\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "grid cols-3", children: dependents.map((s) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "alert amber", style: { margin: 0 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: s.label }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Badge, { meta: SERVICE_STATUS_META, code: s.status }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "tiny", children: [
+          "\u5F53\u524D\u4ECD\u7531 ",
+          oldHolder?.name,
+          " \u627F\u62C5\uFF1B\u672A\u7ECF\u4F7F\u7528\u4EBA\u540C\u610F\u4E0D\u5F97\u5173\u95ED\u3002"
+        ] })
+      ] }, s.id)) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-title", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "\u65B0\u65E7\u8D39\u7528" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "sub", children: "\u65E7\u8D26\u6309\u5B9E\u9645\u751F\u6548\u524D\u540E\u8D23\u4EFB\u5212\u5206\uFF1B\u65B0\u62BC\u91D1\u5355\u5217\uFF0C\u4E0D\u8BA1\u5165\u65E7\u7528\u6237\u9000\u6B3E" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "grid cols-4", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "stat", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "l", children: "\u65E7\u7EC4\u5408\u6708\u8D39" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "v", children: [
+            "\xA5",
+            fs.old_monthly_fee
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "stat", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "l", children: "\u65B0\u6301\u6709\u4EBA\u6708\u8D39" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "v", children: [
+            "\xA5",
+            fs.new_monthly_fee
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "tiny", children: fs.bundle_retained ? "\u4FDD\u7559\u7EC4\u5408 40" : "\u62C6\u5206\u540E\u72EC\u7ACB\u8BA1\u8D39" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "stat", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "l", children: "\u5E94\u9000\u539F\u6301\u6709\u4EBA" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "v", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Money, { v: fs.refund_due }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "tiny", children: [
+            "\u9884\u5B58 ",
+            fs.prepaid,
+            " + \u62BC\u91D1 ",
+            fs.old_deposit,
+            " - \u5DF2\u786E\u8BA4\u6B20\u8D39 ",
+            fs.confirmed_arrears
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "stat", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "l", children: "\u65B0\u62BC\u91D1\uFF08\u53E6\u7F34\uFF09" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "v", children: [
+            "\xA5",
+            fs.new_deposit_due
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "tiny", children: fs.new_deposit_collected ? "\u5DF2\u6536\u59A5 \xA5" + fs.new_deposit_amount : "\u672A\u6536\u53D6" })
+        ] })
+      ] }),
+      fs.must_review && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "alert red", children: [
+        "\u5B58\u5728\u91D1\u989D\u672A\u786E\u8BA4\u7684\u65E7\u8D39\uFF0C\u4FDD\u6301",
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: "\u5F85\u6838" }),
+        "\uFF0C\u4E0D\u80FD\u586B 0 \u5F3A\u884C\u7ED3\u6E05\uFF1A",
+        fs.unconfirmed_arrears?.map((u) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { children: [
+          " #",
+          u.id,
+          " ",
+          u.memo
+        ] }, u.id))
+      ] }),
+      fs.refund_paid && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "alert green", children: [
+        "\u5DF2\u9000\u8FD8\u539F\u6301\u6709\u4EBA \xA5",
+        fs.refund_amount,
+        "\uFF08",
+        fmtDT(fs.refund_at_sim),
+        "\uFF09\uFF1B\u65B0\u62BC\u91D1 \xA5",
+        fs.new_deposit_amount,
+        " \u4E0D\u8BA1\u5165\u5176\u4E2D\u3002"
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "tiny", style: { marginTop: 8 }, children: [
+        "\u65B0\u6301\u6709\u4EBA\u4E0D\u4F1A\u770B\u5230\u65E7\u7528\u6237\u8BDD\u5355\uFF0C\u4E5F\u4E0D\u4F1A\u81EA\u52A8\u627F\u62C5\u672A\u540C\u610F\u7684\u65E7\u503A\uFF08",
+        fs.new_holder_old_debt === 0 ? "\u65E7\u503A\u627F\u62C5 \xA50" : "",
+        "\uFF09\u3002"
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { style: { marginTop: 12 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "tiny", style: { marginBottom: 4 }, children: "\u5DF2\u751F\u6548\u8D23\u4EFB\uFF08\u6309\u5B9E\u9645\u751F\u6548\u65F6\u523B\u5212\u5206\uFF09" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("table", { className: "tbl", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u670D\u52A1" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u72B6\u6001" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u751F\u6548\u524D\u8D23\u4EFB\u65B9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u751F\u6548\u540E\u8D23\u4EFB\u65B9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u751F\u6548\u65F6\u523B" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u8D39\u7528\uFF08\u524D\u2192\u540E\uFF09" })
+          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tbody", { children: (fs.responsibilities || []).map((r) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: r.label }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Badge, { meta: SERVICE_STATUS_META, code: r.status }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("td", { className: "tiny", children: [
+              r.before_owner_name || "\u539F\u6301\u6709\u4EBA",
+              "\uFF08#",
+              r.before_owner_id,
+              "\uFF09"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: r.after_owner_id ? `\u65B0\u4F7F\u7528\u4EBA #${r.after_owner_id}` : "\u672A\u751F\u6548\xB7\u4ECD\u7531\u539F\u6301\u6709\u4EBA" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "num tiny", children: r.effective_at_sim ? fmtFull(r.effective_at_sim) : "\u2014" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("td", { className: "tiny", children: [
+              "\xA5",
+              r.before_fee,
+              " \u2192 \xA5",
+              r.after_fee
+            ] })
+          ] }, r.service_id)) })
+        ] })
+      ] })
+    ] }),
+    !cs && isStaff && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-title", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "\u53D1\u8D77\u9000\u51FA\u6848" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "sub", children: "\u5148\u53D6\u5F97\u540C\u610F\uFF0C\u518D\u7531\u540E\u7AEF\u505A\u4F9D\u8D56\u68C0\u67E5\u4E0E\u6267\u884C\u8BA1\u5212" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "\u9000\u51FA\u8DEF\u5F84" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "grid cols-2", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+            "button",
+            {
+              type: "button",
+              className: "list-item",
+              style: { outline: path === "split" ? "2px solid var(--brand)" : void 0 },
+              onClick: () => setPath("split"),
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: BUNDLE_STEP_LABEL.split }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "tiny", children: "\u539F\u4E3B\u53F7\u771F\u6B63\u6CE8\u9500\u3001\u8D23\u4EFB\u5206\u5F00\uFF1BB \u4E0E S \u5206\u522B\u4EA4\u7ED9\u4E0D\u540C\u5BB6\u4EBA\u3002\u5BB6\u4EBA\u6708\u8D39\u5408\u8BA1\u53D8 60\u3002" })
+              ]
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+            "button",
+            {
+              type: "button",
+              className: "list-item",
+              style: { outline: path === "whole_transfer" ? "2px solid var(--brand)" : void 0 },
+              onClick: () => setPath("whole_transfer"),
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: BUNDLE_STEP_LABEL.whole_transfer }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "tiny", children: [
+                  "\u4FDD\u7559 40 \u7EC4\u5408\u4E0E\u53F7\u7801\uFF1B\u65B0\u6301\u6709\u4EBA\u987B\u63A5\u53D7\u6240\u6709\u540E\u7EED\u4E49\u52A1\u5E76\u901A\u8FC7\u6838\u9A8C\u3002",
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: "\u53D7\u8BA9\u8303\u56F4\u5FC5\u987B\u8986\u76D6\u5168\u90E8\u670D\u52A1" }),
+                  "\uFF0C\u4E0D\u80FD\u53EA\u6311\u4FBF\u5B9C\u9879\u3002"
+                ] })
+              ]
+            }
+          )
+        ] })
+      ] }),
+      path === "split" ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "form-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "B \u5BBD\u5E26\u627F\u63A5\u4EBA" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("select", { value: svcB, onChange: (e) => setSvcB(+e.target.value), children: customers.map((c) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("option", { value: c.id, children: [
+            "#",
+            c.id,
+            " ",
+            c.name
+          ] }, c.id)) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "S \u526F\u53F7\u627F\u63A5\u4EBA" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("select", { value: svcS, onChange: (e) => setSvcS(+e.target.value), children: customers.map((c) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("option", { value: c.id, children: [
+            "#",
+            c.id,
+            " ",
+            c.name
+          ] }, c.id)) })
+        ] })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "\u6574\u4F53\u53D7\u8BA9\u65B0\u6301\u6709\u4EBA" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("select", { value: newHolder, onChange: (e) => setNewHolder(+e.target.value), children: customers.map((c) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("option", { value: c.id, children: [
+          "#",
+          c.id,
+          " ",
+          c.name
+        ] }, c.id)) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { className: "btn primary", disabled: busy, onClick: createCase, children: "\u521B\u5EFA\u9000\u51FA\u6848\u5E76\u6536\u96C6\u786E\u8BA4" })
+    ] }),
+    cs && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      CaseView,
+      {
+        cs,
+        detail,
+        me,
+        customers,
+        run,
+        busy,
+        caseStatus,
+        reloadCase
+      }
+    ),
+    b.cases?.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "panel-title", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "\u5386\u53F2\u9000\u51FA\u6848" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("table", { className: "tbl", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u6848\u53F7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u8DEF\u5F84" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u72B6\u6001" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u521B\u5EFA" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", {})
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tbody", { children: b.cases.map((c) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { className: "clickable", onClick: () => setCaseId(c.id), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "mono tiny", children: c.case_no }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: BUNDLE_STEP_LABEL[c.path]?.split("\uFF1A")[0] || c.path }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Badge, { meta: CASE_STATUS_META, code: c.status }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "num tiny", children: fmtDT(c.created_at_sim) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: caseId === c.id ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "badge blue", children: "\u67E5\u770B\u4E2D" }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { className: "btn sm", children: "\u67E5\u770B" }) })
+        ] }, c.id)) })
+      ] })
+    ] })
+  ] });
+}
+function CaseView({ cs, detail, me, customers, run, busy, caseStatus, reloadCase }) {
+  const can = (...roles) => me?.role === "admin" || roles.includes(me?.role);
+  const isCustomer = me?.role === "customer";
+  const [newHolderIdNo, setNewHolderIdNo] = (0, import_react7.useState)("");
+  const dep = cs.dependency_report || {};
+  const plan = cs.plan || {};
+  const fs = cs.fee_summary || {};
+  const unknownRefund = cs.commands?.find((c) => c.kind === "refund_deposit" && c.status === "unknown");
+  const [feeReviewAmount, setFeeReviewAmount] = (0, import_react7.useState)({});
+  const myConsents = (cs.consents || []).filter((c) => !isCustomer || c.party_customer_id === me.customer_id);
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-title", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { className: "mono", children: cs.case_no }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Badge, { meta: CASE_STATUS_META, code: cs.status }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "tiny", children: BUNDLE_STEP_LABEL[cs.path] }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "right", children: unknownRefund && can("network") && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+          "button",
+          {
+            className: "btn red",
+            disabled: busy,
+            onClick: () => run(post(`/bundles/cases/${cs.id}/query-refund`, { command_id: unknownRefund.id }), "\u5DF2\u67E5\u8BE2\u539F\u9000\u6B3E\u8BF7\u6C42"),
+            children: "\u9000\u6B3E\u7ED3\u679C\u672A\u77E5\xB7\u67E5\u8BE2\u539F\u8BF7\u6C42"
+          }
+        ) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: `alert ${cs.status === "completed" ? "green" : cs.status === "takeover_blocked" || cs.status === "fee_review_required" || cs.status === "refund_unknown" ? "red" : "blue"}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: "\u4E0B\u4E00\u6B65\uFF1A" }),
+        (cs.next_steps || []).map((s, i) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "tiny", style: { marginTop: 2 }, children: [
+          "[",
+          s.role === "clerk" ? "\u8425\u4E1A" : s.role === "network" ? "\u7F51\u7EDC" : s.role === "customer" ? "\u5BA2\u6237" : "\u53D7\u7406",
+          "] ",
+          s.action,
+          "\uFF1A",
+          s.detail
+        ] }, i))
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-title", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "\u53D7\u8BA9\u786E\u8BA4\uFF08\u987B\u9010\u9879\u53D6\u5F97\u540C\u610F\uFF09" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "sub", children: "\u64A4\u9500\u4EC5\u5728\u7F51\u7EDC\u751F\u6548\u524D\u6709\u6548\uFF1B\u5DF2\u751F\u6548\u63A5\u7BA1\u4E0D\u53EF\u56DE\u6EDA" })
+      ] }),
+      myConsents.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Empty, { text: "\u65E0\u4E0E\u672C\u4EBA\u76F8\u5173\u7684\u786E\u8BA4" }),
+      myConsents.map((c) => {
+        const eff = (c.covered_service_ids || []).some((sid) => {
+          const svc = cs.services.find((s) => s.id === sid);
+          return svc && svc.effective_at_sim && svc.status === "transferred";
+        });
+        return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "list-item", style: { cursor: "default" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "row1", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { style: { fontSize: 13 }, children: CONSENT_ROLE_LABEL[c.role] || c.role }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Badge, { meta: CONSENT_DECISION_META, code: c.decision }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "tiny", style: { marginLeft: "auto" }, children: [
+              c.party?.name,
+              "\uFF08#",
+              c.party_customer_id,
+              "\uFF09\xB7 \u8986\u76D6\u670D\u52A1 ",
+              c.covered_service_ids?.join(",")
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "tiny", children: c.note }),
+          (c.decision === "pending" || c.decision === "agreed") && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "right-actions", style: { marginTop: 6 }, children: [
+            c.decision === "pending" && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+              "button",
+              {
+                className: "btn sm primary",
+                disabled: busy,
+                onClick: () => run(post(`/bundles/cases/${cs.id}/consents/sign`, { consent_id: c.id, agree: true }), "\u5DF2\u7B7E\u7F72\u540C\u610F"),
+                children: "\u7B7E\u7F72\u53D7\u8BA9\u540C\u610F"
+              }
+            ),
+            c.decision === "pending" && can("clerk") && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+              "button",
+              {
+                className: "btn sm red",
+                disabled: busy,
+                onClick: () => run(post(`/bundles/cases/${cs.id}/consents/sign`, { consent_id: c.id, agree: false }), "\u5DF2\u8BB0\u5F55\u62D2\u7EDD"),
+                children: "\u8BB0\u5F55\u62D2\u7EDD"
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+              "button",
+              {
+                className: "btn sm",
+                disabled: busy || eff,
+                title: eff ? "\u5DF2\u751F\u6548\u63A5\u7BA1\u4E0D\u53EF\u64A4\u56DE" : "",
+                onClick: () => run(post(`/bundles/cases/${cs.id}/consents/withdraw`, { consent_id: c.id }), "\u5DF2\u64A4\u56DE\u786E\u8BA4"),
+                children: [
+                  "\u64A4\u56DE\u786E\u8BA4",
+                  eff ? "\uFF08\u5DF2\u751F\u6548\xB7\u4E0D\u53EF\u64A4\u56DE\uFF09" : ""
+                ]
+              }
+            )
+          ] })
+        ] }, c.id);
+      })
+    ] }),
+    cs.path === "whole_transfer" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-title", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "\u65B0\u6301\u6709\u4EBA\u6838\u9A8C\u4E0E\u53D7\u8BA9\u8303\u56F4" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "sub", children: "\u6574\u4F53\u53D7\u8BA9\u5FC5\u987B\u8986\u76D6\u5168\u90E8\u670D\u52A1\uFF0C\u4E0D\u80FD\u53EA\u627F\u63A5\u90E8\u5206\u5374\u4FDD\u7559 40 \u5143\u7EC4\u5408\u4EF7" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "alert blue", children: [
+        "\u65B0\u6301\u6709\u4EBA\uFF1A",
+        cs.new_holder?.name,
+        "\uFF08#",
+        cs.new_holder_id,
+        "\uFF09\xB7",
+        cs.verified_new_holder ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "badge green", children: "\u5DF2\u6838\u9A8C\u901A\u8FC7" }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "badge amber", children: "\u672A\u6838\u9A8C" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "tiny", children: [
+          "\u8986\u76D6\u670D\u52A1\uFF1A",
+          cs.consents.find((c) => c.role === "new_holder")?.covered_service_ids?.join(",") || "\u2014",
+          "\uFF08\u5E94\u7B49\u4E8E\u5168\u90E8 M/B/S\uFF09"
+        ] })
+      ] }),
+      !cs.verified_new_holder && can("clerk", "customer") && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "right-actions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+          "input",
+          {
+            style: { width: 260 },
+            placeholder: "\u586B\u5165\u65B0\u6301\u6709\u4EBA\u5F00\u6237\u8BC1\u4EF6\u53F7",
+            value: newHolderIdNo || cs.new_holder?.id_number || "",
+            onChange: (e) => setNewHolderIdNo(e.target.value)
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+          "button",
+          {
+            className: "btn primary",
+            disabled: busy,
+            onClick: () => run(post(`/bundles/cases/${cs.id}/verify-new-holder`, { id_number: newHolderIdNo || cs.new_holder?.id_number }), "\u6838\u9A8C\u5B8C\u6210"),
+            children: "\u63D0\u4EA4\u65B0\u6301\u6709\u4EBA\u6838\u9A8C"
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "tiny", children: [
+          "\u6F14\u7EC3\u8BC1\u4EF6\u53F7 ",
+          cs.new_holder?.id_number
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-title", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "\u4F9D\u8D56\u68C0\u67E5\u4E0E\u7F51\u7EDC\u6267\u884C\u8BA1\u5212" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "sub", children: "\u4E3B\u53F7\u6700\u540E\uFF1AB/S \u672A\u63A5\u7BA1\u524D\u6CE8\u9500\u4E3B\u53F7\u4F1A\u628A\u5BB6\u4EBA\u4E00\u8D77\u505C\u6389" })
+      ] }),
+      dep.ok !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: `alert ${dep.ok ? "green" : "red"}`, children: [
+        "\u4F9D\u8D56\u68C0\u67E5\uFF1A",
+        dep.ok ? "\u901A\u8FC7" : "\u672A\u901A\u8FC7",
+        dep.blocking?.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "tiny", children: [
+          "\u963B\u65AD\uFF1A",
+          dep.blocking.map((x) => `${x.label}\uFF08${x.reason}\uFF09`).join("\uFF1B")
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "tiny", children: dep.rule })
+      ] }),
+      plan.steps?.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "tiny", style: { marginBottom: 6 }, children: [
+          "\u6267\u884C\u8BA1\u5212\uFF08\u5171 ",
+          plan.total_min,
+          " \u6A21\u62DF\u5206\u949F\uFF0C\u4E3B\u53F7\u6700\u540E\uFF09\uFF1A"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("table", { className: "tbl", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u6B65\u9AA4" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u52A8\u4F5C" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u670D\u52A1" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u6307\u4EE4\u7C7B\u578B" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u6A21\u62DF\u7A97\u53E3" })
+          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tbody", { children: plan.steps.map((s, i) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: i + 1 }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: s.label }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: s.service_kind }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: BUNDLE_CMD_LABEL[s.command_kind] || s.command_kind }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("td", { className: "num tiny", children: [
+              "T+",
+              s.start_min,
+              "~T+",
+              s.end_min
+            ] })
+          ] }, i)) })
+        ] })
+      ] }),
+      can("clerk") && !["completed", "withdrawn"].includes(cs.status) && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "right-actions", style: { marginTop: 10 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+          "button",
+          {
+            className: "btn",
+            disabled: busy,
+            onClick: () => run(post(`/bundles/cases/${cs.id}/dependency-check`), "\u4F9D\u8D56\u68C0\u67E5\u5B8C\u6210"),
+            children: "\u8FD0\u884C\u4F9D\u8D56\u68C0\u67E5 / \u751F\u6210\u8BA1\u5212"
+          }
+        ),
+        can("network") && plan.steps?.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+          "button",
+          {
+            className: "btn primary",
+            disabled: busy,
+            onClick: () => run(post(`/bundles/cases/${cs.id}/execute`, {}), "\u5DF2\u6309\u8BA1\u5212\u4E0B\u53D1\u7F51\u7EDC\u63A5\u7BA1\uFF08\u63A8\u8FDB\u6A21\u62DF\u949F\u89C1\u56DE\u6267\uFF09"),
+            children: "\u6267\u884C\u7F51\u7EDC\u63A5\u7BA1\u8BA1\u5212"
+          }
+        ),
+        cs.path === "split" && can("network") && !["completed", "withdrawn"].includes(cs.status) && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+            "button",
+            {
+              className: "btn sm",
+              disabled: busy,
+              onClick: () => run(post(`/bundles/cases/${cs.id}/execute`, { service_kind: "broadband" }), "\u5DF2\u4E0B\u53D1\u5BBD\u5E26\u63A5\u7BA1"),
+              children: "\u5355\u72EC\u63A5\u7BA1 B"
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+            "button",
+            {
+              className: "btn sm",
+              disabled: busy,
+              onClick: () => run(post(`/bundles/cases/${cs.id}/execute`, { service_kind: "secondary" }), "\u5DF2\u4E0B\u53D1\u526F\u53F7\u63A5\u7BA1"),
+              children: "\u5355\u72EC\u63A5\u7BA1 S"
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+            "button",
+            {
+              className: "btn sm",
+              disabled: busy,
+              onClick: () => run(post(`/bundles/cases/${cs.id}/execute`, { service_kind: "main" }), "\u5DF2\u4E0B\u53D1\u4E3B\u53F7\u5904\u7406"),
+              children: "\u5904\u7406\u4E3B\u53F7\uFF08\u6700\u540E\uFF09"
+            }
+          )
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-title", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "\u53D7\u8BA9\u540E\u6536\u8D39\u4E0E\u65E7\u8D26\u6237\u7ED3\u6E05" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "sub", children: "\u5FC5\u987B\u5148\u6210\u529F\u6536\u65B0\u62BC\u91D1 100\uFF0C\u4E4B\u540E\u624D\u9000\u65E7\u62BC\u91D1\uFF1B\u9000\u6B3E\u5B8C\u6210 \u2260 \u7F51\u7EDC\u5DF2\u4EA4\u63A5" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: `alert ${fs.must_review ? "red" : "amber"}`, children: [
+        "\u5E94\u9000\u539F\u6301\u6709\u4EBA\uFF1A",
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Money, { v: fs.refund_due }),
+        " ",
+        "\xB7 \u65B0\u62BC\u91D1\uFF08\u53E6\u7F34\uFF09\uFF1A\xA5",
+        fs.new_deposit_due,
+        fs.new_deposit_collected ? "\uFF08\u5DF2\u6536\u59A5\uFF09" : "\uFF08\u672A\u6536\uFF09",
+        fs.must_review && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "tiny", children: "\u5B58\u5728\u672A\u786E\u8BA4\u65E7\u8D39\uFF0C\u5FC5\u987B\u4FDD\u6301\u5F85\u6838\uFF0C\u4E0D\u80FD\u586B 0 \u7ED3\u6E05\u3002" })
+      ] }),
+      fs.must_review && can("clerk") && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { style: { margin: "8px 0" }, children: (fs.unconfirmed_arrears || []).map((u) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "right-actions", style: { marginBottom: 6 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "tiny", children: [
+          "\u5F85\u6838\u8D39\u7528 #",
+          u.id,
+          "\uFF1A",
+          u.memo
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+          "input",
+          {
+            style: { width: 120 },
+            type: "number",
+            placeholder: "\u6838\u5B9E\u91D1\u989D",
+            value: feeReviewAmount[u.id] || "",
+            onChange: (e) => setFeeReviewAmount({ ...feeReviewAmount, [u.id]: e.target.value })
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+          "button",
+          {
+            className: "btn sm",
+            disabled: busy || !feeReviewAmount[u.id],
+            onClick: () => run(post(`/bundles/cases/${cs.id}/confirm-fee`, { entry_id: u.id, amount: +feeReviewAmount[u.id] }), "\u5DF2\u6838\u5B9E\u65E7\u8D39\u91D1\u989D"),
+            children: "\u6838\u5B9E\u91D1\u989D"
+          }
+        )
+      ] }, u.id)) }),
+      can("clerk") && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "right-actions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+          "button",
+          {
+            className: "btn",
+            disabled: busy || fs.must_review || fs.new_deposit_collected,
+            onClick: () => run(post(`/bundles/cases/${cs.id}/collect-deposit`, {}), "\u5DF2\u4E0B\u53D1\u6536\u53D6\u65B0\u62BC\u91D1"),
+            children: [
+              "\u6536\u53D6\u65B0\u62BC\u91D1 \xA5",
+              fs.new_deposit_due
+            ]
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+          "button",
+          {
+            className: "btn green",
+            disabled: busy || fs.must_review || !fs.new_deposit_collected || fs.refund_paid || !cs.main_cancelled_at_sim && !fs.responsibilities?.every((r) => r.effective_at_sim),
+            title: !fs.new_deposit_collected ? "\u9700\u5148\u6210\u529F\u6536\u53D6\u65B0\u62BC\u91D1" : "",
+            onClick: () => run(post(`/bundles/cases/${cs.id}/refund`, {}), "\u5DF2\u4E0B\u53D1\u9000\u8FD8\u539F\u62BC\u91D1"),
+            children: [
+              "\u9000\u8FD8\u65E7\u62BC\u91D1/\u9884\u5B58 \xA5",
+              fs.refund_due === null ? "\u5F85\u6838" : fs.refund_due
+            ]
+          }
+        )
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { style: { marginTop: 12 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "tiny", style: { marginBottom: 4 }, children: "\u8D39\u7528\u53F0\u8D26\uFF08\u65B0\u65E7\u6309\u5B9E\u9645\u751F\u6548\u8D23\u4EFB\u5212\u5206\uFF09" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("table", { className: "tbl", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u7C7B\u578B" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u91D1\u989D" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u72B6\u6001" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u8D23\u4EFB\u65B9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u8303\u56F4" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u5907\u6CE8" })
+          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tbody", { children: (cs.ledger || []).map((e) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: LEDGER_KIND_LABEL[e.kind] || e.kind }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "num", children: e.amount === null ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "badge gray", children: "\u672A\u786E\u8BA4" }) : `\xA5${e.amount}` }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "badge gray", children: e.status }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("td", { className: "tiny", children: [
+              "#",
+              e.owner_customer_id || "\u2014"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: e.scope }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: e.memo })
+          ] }, e.id)) })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-title", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "\u8BDD\u5355\uFF08\u65E7\u8BDD\u5355\u4E0D\u8F6C\u7ED9\u65B0\u6301\u6709\u4EBA\uFF09" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "sub", children: "\u4EC5\u672C\u4EBA\u53EF\u89C1\uFF1B\u65B0\u6301\u6709\u4EBA\u770B\u4E0D\u5230\u65E7\u7528\u6237\u8BDD\u5355\uFF0C\u65E7\u8BDD\u5355\u665A\u5230\u4E5F\u4E0D\u4F1A\u8F6C\u4EA4" })
+      ] }),
+      (cs.calls || []).length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Empty, { text: "\u65E0\u53EF\u89C1\u8BDD\u5355" }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("table", { className: "tbl", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u4E3B\u53EB" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u88AB\u53EB" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u5F00\u59CB" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u65F6\u957F" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u53EF\u89C1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u8BF4\u660E" })
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tbody", { children: (cs.calls || []).map((r) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "mono tiny", children: r.caller_no }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "mono tiny", children: r.callee_no }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "num tiny", children: fmtDT(r.started_at_sim) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("td", { className: "num tiny", children: [
+            r.duration_sec,
+            "s"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("td", { className: "tiny", children: [
+            "\u5BA2\u6237 #",
+            r.visible_to_customer_id
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: r.note })
+        ] }, r.id)) })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-title", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "\u7F51\u7EDC\u6307\u4EE4\u4E0E\u56DE\u6267" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "sub", children: "\u9884\u8BA1 vs \u5B9E\u9645\uFF1B\u7ED3\u679C\u672A\u77E5\u987B\u67E5\u8BE2\u539F\u8BF7\u6C42" })
+      ] }),
+      cs.commands?.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Empty, { text: "\u5C1A\u672A\u4E0B\u53D1\u6307\u4EE4" }),
+      cs.commands?.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("table", { className: "tbl", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u6307\u4EE4\u53F7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u7C7B\u578B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u72B6\u6001" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u670D\u52A1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u4E0B\u53D1" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u9884\u8BA1\u5B8C\u6210" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "\u54CD\u5E94" })
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tbody", { children: cs.commands.map((c) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "mono tiny", children: c.command_no }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("td", { className: "tiny", children: [
+            BUNDLE_CMD_LABEL[c.kind] || c.kind,
+            c.relates_to_id ? "\uFF08\u67E5\u8BE2\u539F\u8BF7\u6C42\uFF09" : ""
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Badge, { meta: CMD_STATUS_META, code: c.status }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "tiny", children: c.bundle_service_id || "\u2014" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "num tiny", children: fmtDT(c.sent_at_sim) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { className: "num tiny", children: fmtDT(c.estimated_complete_at_sim) }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("td", { className: "tiny", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: c.response_code || "" }),
+            " ",
+            c.response_message || ""
+          ] })
+        ] }, c.id)) })
+      ] })
+    ] }),
+    can("clerk") && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ScenarioInjector, { cs, run, busy })
+  ] });
+}
+function ScenarioInjector({ cs, run, busy }) {
+  const [customFee, setCustomFee] = (0, import_react7.useState)("");
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "panel-title", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "\u6F14\u7EC3\u573A\u666F\u6CE8\u5165" }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "sub", children: "\u5BB6\u4EBA\u53EA\u540C\u610F B\u3001\u63A5\u7BA1\u4E2D\u4E00\u9879\u62D2\u7EDD\u3001\u7B7E\u7F72\u540E\u64A4\u56DE\u3001\u8FDF\u5230\u53D6\u6D88\u3001\u65E7\u8BDD\u5355\u665A\u5230\u3001\u9000\u6B3E\u4E22\u5931/\u91CD\u590D\u56DE\u6267\u3001\u672A\u786E\u8BA4\u65E7\u8D39" })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "right-actions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        "button",
+        {
+          className: "btn sm red",
+          disabled: busy,
+          onClick: () => run(post(`/bundles/cases/${cs.id}/faults`, { flags: { takeover_reject_service_id: 3 } }), "\u5DF2\u6CE8\u5165\uFF1A\u63A5\u7BA1 S \u5C06\u88AB\u7F51\u7EDC\u62D2\u7EDD"),
+          children: "\u6CE8\u5165\uFF1AS \u63A5\u7BA1\u88AB\u62D2"
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        "button",
+        {
+          className: "btn sm",
+          disabled: busy,
+          onClick: () => run(post(`/bundles/cases/${cs.id}/faults`, { flags: {} }), "\u5DF2\u6E05\u9664\u6545\u969C\u6CE8\u5165"),
+          children: "\u6E05\u9664\u6545\u969C"
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        "button",
+        {
+          className: "btn sm",
+          disabled: busy,
+          onClick: () => run(post(`/bundles/cases/${cs.id}/faults`, { flags: { refund_lose_response: true } }), "\u5DF2\u6CE8\u5165\uFF1A\u9000\u6B3E\u54CD\u5E94\u4E22\u5931"),
+          children: "\u6CE8\u5165\uFF1A\u9000\u6B3E\u54CD\u5E94\u4E22\u5931"
+        }
+      )
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "right-actions", style: { marginTop: 8 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        "button",
+        {
+          className: "btn sm",
+          disabled: busy,
+          onClick: () => run(post(`/bundles/cases/${cs.id}/schedule`, { kind: "late_cancellation", service_kind: "broadband", delay_min: 2 }), "\u5DF2\u7F16\u6392 2 \u5206\u949F\u540E\u5BBD\u5E26\u8FDF\u5230\u53D6\u6D88\u8BB0\u5F55"),
+          children: "\u7F16\u6392\uFF1A\u5BBD\u5E26\u8FDF\u5230\u53D6\u6D88\u8BB0\u5F55\uFF082 \u5206\u540E\uFF09"
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        "button",
+        {
+          className: "btn sm",
+          disabled: busy,
+          onClick: () => run(post(`/bundles/cases/${cs.id}/schedule`, { kind: "late_old_call_record", service_kind: "main", delay_min: 1 }), "\u5DF2\u7F16\u6392 1 \u5206\u949F\u540E\u65E7\u8BDD\u5355\u665A\u5230"),
+          children: "\u7F16\u6392\uFF1A\u65E7\u8BDD\u5355\u665A\u5230\uFF081 \u5206\u540E\uFF09"
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        "button",
+        {
+          className: "btn sm",
+          disabled: busy,
+          onClick: () => run(post(`/bundles/cases/${cs.id}/schedule`, { kind: "duplicate_refund_receipt", delay_min: 1 }), "\u5DF2\u7F16\u6392 1 \u5206\u949F\u540E\u91CD\u590D\u9000\u6B3E\u56DE\u6267"),
+          children: "\u7F16\u6392\uFF1A\u91CD\u590D\u9000\u6B3E\u56DE\u6267\uFF081 \u5206\u540E\uFF09"
+        }
+      )
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "right-actions", style: { marginTop: 8 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("input", { style: { width: 240 }, placeholder: "\u672A\u786E\u8BA4\u65E7\u8D39\u5907\u6CE8", value: customFee, onChange: (e) => setCustomFee(e.target.value) }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        "button",
+        {
+          className: "btn sm amber",
+          disabled: busy,
+          onClick: () => run(post(`/bundles/cases/${cs.id}/add-unconfirmed-fee`, { amount: null, memo: customFee || "\u4E89\u8BAE\u65E7\u8D39\uFF08\u91D1\u989D\u672A\u786E\u8BA4\uFF09" }), "\u5DF2\u65B0\u589E\u672A\u786E\u8BA4\u65E7\u8D39\uFF08\u4FDD\u6301\u5F85\u6838\uFF09").then(() => setCustomFee("")),
+          children: "\u65B0\u589E\uFF1A\u672A\u786E\u8BA4\u65E7\u8D39"
+        }
+      )
+    ] }),
+    cs.scheduled_actions?.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "tiny", style: { marginTop: 8 }, children: [
+      "\u5DF2\u7F16\u6392\uFF1A",
+      cs.scheduled_actions.map((s) => `${s.kind}(\u5230\u671F ${fmtDT(s.due_at_sim)}${s.delivered ? s.applied ? "\xB7\u5DF2\u5E94\u7528" : "\xB7\u5DF2\u5FFD\u7565:" + (s.ignore_reason || "") : ""})`).join("\uFF1B")
+    ] })
+  ] });
+}
+
+// src/App.tsx
+var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
 var TABS = [
   { key: "customer", label: "\u2460 \u5BA2\u6237\u7533\u8BF7" },
   { key: "clerk", label: "\u2461 \u8425\u4E1A\u529E\u7406" },
   { key: "network", label: "\u2462 \u7F51\u7EDC\u4EFB\u52A1" },
-  { key: "activation", label: "\u2463 \u6FC0\u6D3B\u6838\u9A8C" }
+  { key: "activation", label: "\u2463 \u6FC0\u6D3B\u6838\u9A8C" },
+  { key: "bundle", label: "\u2464 \u7EC4\u5408\u9000\u51FA" }
 ];
 function SimBar() {
-  const [sim, setSim] = (0, import_react7.useState)(null);
-  (0, import_react7.useEffect)(() => {
+  const [sim, setSim] = (0, import_react8.useState)(null);
+  (0, import_react8.useEffect)(() => {
     let alive = true;
     const load = () => get("/sim").then((s) => alive && setSim(s)).catch(() => {
     });
@@ -34506,22 +35392,22 @@ function SimBar() {
       alert(e.message);
     }
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "sim-box", title: "\u6240\u6709\u529E\u7406\u65F6\u523B\u90FD\u4EE5\u6A21\u62DF\u65F6\u949F\u4E3A\u51C6\uFF0C\u53EF\u624B\u52A8\u63A8\u8FDB\u6216\u5F00\u542F\u81EA\u52A8\u8D70\u949F", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "\u{1F552} \u6A21\u62DF\u65F6\u95F4" }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: sim?.now_sim?.replace("T", " ") || "\u2014" }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { className: "btn sm", onClick: () => tick(1), children: "+1 \u5206" }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { className: "btn sm", onClick: () => tick(5), children: "+5 \u5206" }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { style: { display: "flex", alignItems: "center", gap: 4, cursor: "pointer" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("input", { type: "checkbox", style: { width: "auto" }, checked: !!sim?.auto, onChange: toggleAuto }),
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "sim-box", title: "\u6240\u6709\u529E\u7406\u65F6\u523B\u90FD\u4EE5\u6A21\u62DF\u65F6\u949F\u4E3A\u51C6\uFF0C\u53EF\u624B\u52A8\u63A8\u8FDB\u6216\u5F00\u542F\u81EA\u52A8\u8D70\u949F", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "\u{1F552} \u6A21\u62DF\u65F6\u95F4" }),
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: sim?.now_sim?.replace("T", " ") || "\u2014" }),
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { className: "btn sm", onClick: () => tick(1), children: "+1 \u5206" }),
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { className: "btn sm", onClick: () => tick(5), children: "+5 \u5206" }),
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { style: { display: "flex", alignItems: "center", gap: 4, cursor: "pointer" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("input", { type: "checkbox", style: { width: "auto" }, checked: !!sim?.auto, onChange: toggleAuto }),
       "\u81EA\u52A8"
     ] })
   ] });
 }
 function App() {
-  const [me, setMe] = (0, import_react7.useState)(null);
-  const [ready, setReady] = (0, import_react7.useState)(false);
-  const [tab, setTab] = (0, import_react7.useState)("customer");
-  (0, import_react7.useEffect)(() => {
+  const [me, setMe] = (0, import_react8.useState)(null);
+  const [ready, setReady] = (0, import_react8.useState)(false);
+  const [tab, setTab] = (0, import_react8.useState)("customer");
+  (0, import_react8.useEffect)(() => {
     if (getToken()) {
       get("/me").then((u) => {
         setMe(u);
@@ -34530,44 +35416,45 @@ function App() {
       }).catch(() => setToken(null)).finally(() => setReady(true));
     } else setReady(true);
   }, []);
-  if (!ready) return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { style: { display: "grid", placeItems: "center", height: "100vh" }, children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "spinner" }) });
-  if (!me) return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Login, { onLogin: (u) => {
+  if (!ready) return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { style: { display: "grid", placeItems: "center", height: "100vh" }, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "spinner" }) });
+  if (!me) return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Login, { onLogin: (u) => {
       setMe(u);
       if (u.role === "clerk") setTab("clerk");
       else if (u.role === "network") setTab("network");
     } }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Toaster, {})
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Toaster, {})
   ] });
   function logout() {
     setToken(null);
     setMe(null);
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "app-shell", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("header", { className: "topbar", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "brand", children: [
-        "\u53F7\u5361\u66F4\u6362\u4E0E\u6FC0\u6D3B\u529E\u7406\u5E73\u53F0",
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("small", { children: "SIM Replacement & Activation \xB7 \u5168\u865A\u6784\u9002\u914D\u5668\u6F14\u7EC3\u7CFB\u7EDF" })
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "app-shell", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("header", { className: "topbar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "brand", children: [
+        "\u53F7\u5361\u66F4\u6362\u4E0E\u6FC0\u6D3B \xB7 \u5BB6\u5EAD\u7EC4\u5408\u4E1A\u52A1\u9000\u51FA\u5E73\u53F0",
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("small", { children: "SIM Replacement & Home Bundle Exit \xB7 \u5168\u865A\u6784\u9002\u914D\u5668\u6F14\u7EC3\u7CFB\u7EDF" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("nav", { className: "tabs", children: TABS.map((t) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { className: `tab ${tab === t.key ? "active" : ""}`, onClick: () => setTab(t.key), children: t.label }, t.key)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "top-right", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(SimBar, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { style: { fontSize: 12.5 }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: me.display_name }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("nav", { className: "tabs", children: TABS.map((t) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { className: `tab ${tab === t.key ? "active" : ""}`, onClick: () => setTab(t.key), children: t.label }, t.key)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "top-right", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(SimBar, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { style: { fontSize: 12.5 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: me.display_name }),
           "\uFF08",
           { admin: "\u7BA1\u7406\u5458", clerk: "\u8425\u4E1A\u5458", network: "\u7F51\u7EDC\u5458", customer: "\u5BA2\u6237" }[me.role] || me.role,
           "\uFF09"
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { className: "btn sm", onClick: logout, children: "\u9000\u51FA" })
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { className: "btn sm", onClick: logout, children: "\u9000\u51FA" })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("main", { className: "content", children: [
-      tab === "customer" && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(CustomerPage, { me, onGo: (t) => setTab(t) }),
-      tab === "clerk" && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ClerkPage, { me }),
-      tab === "network" && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(NetworkPage, { me }),
-      tab === "activation" && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ActivationPage, { me })
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("main", { className: "content", children: [
+      tab === "customer" && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(CustomerPage, { me, onGo: (t) => setTab(t) }),
+      tab === "clerk" && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ClerkPage, { me }),
+      tab === "network" && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(NetworkPage, { me }),
+      tab === "activation" && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ActivationPage, { me }),
+      tab === "bundle" && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(BundlePage, { me })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Toaster, {})
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Toaster, {})
   ] });
 }
 
@@ -34642,7 +35529,7 @@ async function main() {
   const lj = await lr.json();
   w.localStorage.setItem("simswap_token", lj.token);
   await (0, import_test_utils.act)(async () => {
-    (0, import_client.createRoot)(w.document.getElementById("root")).render(import_react8.default.createElement(App));
+    (0, import_client.createRoot)(w.document.getElementById("root")).render(import_react9.default.createElement(App));
   });
   await sleep(2500);
   if (!text().includes("\u5BA2\u6237\u7533\u8BF7")) throw new Error("\u5916\u58F3/\u5BA2\u6237\u9875\u672A\u6E32\u67D3");
@@ -34672,6 +35559,33 @@ async function main() {
   await sleep(2e3);
   if (!text().includes("\u6FC0\u6D3B\u51ED\u636E\u53F0\u8D26")) throw new Error("\u6FC0\u6D3B\u9875\u672A\u6E32\u67D3");
   console.log("PASS \u6FC0\u6D3B\u6838\u9A8C\u9875\u6E32\u67D3");
+  await (0, import_test_utils.act)(async () => {
+    clickByText("\u7EC4\u5408\u9000\u51FA");
+  });
+  await sleep(2500);
+  if (!text().includes("\u5BB6\u5EAD\u7EC4\u5408\u4E1A\u52A1\u9000\u51FA")) throw new Error("\u7EC4\u5408\u9000\u51FA\u9875\u672A\u6E32\u67D3");
+  if (!text().includes("\u4ECD\u4F9D\u8D56\u539F\u6301\u6709\u4EBA\u7684\u670D\u52A1")) throw new Error("\u4F9D\u8D56\u670D\u52A1\u533A\u672A\u6E32\u67D3");
+  if (!text().includes("\u65B0\u65E7\u8D39\u7528")) throw new Error("\u65B0\u65E7\u8D39\u7528\u533A\u672A\u6E32\u67D3");
+  console.log("PASS \u7EC4\u5408\u9000\u51FA\u9875\u6E32\u67D3");
+  const ct = w.localStorage.getItem("simswap_token");
+  const cr = await realFetch(BACKEND + "/api/bundles/1/cases", {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: "Bearer " + ct },
+    body: JSON.stringify({ path: "split", service_user_ids: { broadband: 9, secondary: 10 } })
+  });
+  if (cr.ok) {
+    window.dispatchEvent(new Event("data-changed"));
+  }
+  await sleep(300);
+  await (0, import_test_utils.act)(async () => {
+    clickByText("\u7EC4\u5408\u9000\u51FA");
+  });
+  await sleep(2500);
+  if (!text().includes("\u53D7\u8BA9\u786E\u8BA4")) throw new Error("\u53D7\u8BA9\u786E\u8BA4\u533A\u672A\u6E32\u67D3");
+  if (!text().includes("\u4F9D\u8D56\u68C0\u67E5\u4E0E\u7F51\u7EDC\u6267\u884C\u8BA1\u5212")) throw new Error("\u4F9D\u8D56\u68C0\u67E5\u533A\u672A\u6E32\u67D3");
+  if (!text().includes("\u53D7\u8BA9\u540E\u6536\u8D39\u4E0E\u65E7\u8D26\u6237\u7ED3\u6E05")) throw new Error("\u7ED3\u7B97\u533A\u672A\u6E32\u67D3");
+  if (!text().includes("\u6F14\u7EC3\u573A\u666F\u6CE8\u5165")) throw new Error("\u573A\u666F\u6CE8\u5165\u533A\u672A\u6E32\u67D3");
+  console.log("PASS \u7EC4\u5408\u9000\u51FA\u6848\u8BE6\u60C5\uFF08\u53D7\u8BA9/\u4F9D\u8D56/\u7ED3\u7B97/\u573A\u666F\u6CE8\u5165\uFF09\u6E32\u67D3");
   if (fatal.length) {
     console.error("FATAL RUNTIME ERRORS:\n" + fatal.join("\n---\n"));
     process.exit(1);

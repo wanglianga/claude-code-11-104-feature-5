@@ -91,6 +91,82 @@ class CommandKind(StrEnum):
     ENABLE_CREDENTIAL = "enable_credential"
     QUERY_COMMAND = "query_command"
     REFRESH_PROFILE = "refresh_profile"
+    # --- 家庭组合业务退出/受让 ---
+    TAKEOVER_SERVICE = "takeover_service"          # 单项服务责任转移（2 分钟）
+    CANCEL_MAIN_NUMBER = "cancel_main_number"      # 注销原主号（1 分钟）
+    COLLECT_DEPOSIT = "collect_deposit"            # 向新持有人收取新押金（1 分钟）
+    REFUND_DEPOSIT = "refund_deposit"              # 退还原持有人押金/预存（1 分钟）
+
+
+BUNDLE_COMMAND_KINDS = {
+    CommandKind.TAKEOVER_SERVICE,
+    CommandKind.CANCEL_MAIN_NUMBER,
+    CommandKind.COLLECT_DEPOSIT,
+    CommandKind.REFUND_DEPOSIT,
+}
+
+
+class BundleServiceKind(StrEnum):
+    MAIN = "main"                # M 主号
+    BROADBAND = "broadband"      # B 宽带
+    SECONDARY = "secondary"      # S 家人副号
+
+
+class BundleServiceStatus(StrEnum):
+    ACTIVE = "active"                 # 仍由原持有人承担
+    TAKEOVER_PENDING = "takeover_pending"
+    TAKEOVER_IN_PROGRESS = "takeover_in_progress"
+    TAKEOVER_FAILED = "takeover_failed"   # 接管被网络拒绝，仍由旧人承担
+    TRANSFERRED = "transferred"           # 已生效由新使用人承担
+    CANCELLED = "cancelled"               # 主号注销等
+
+
+class BundleExitPath(StrEnum):
+    SPLIT = "split"                       # 拆分：家人分别承接 B / S，月费 60
+    WHOLE_TRANSFER = "whole_transfer"     # 整体转让：新持有人承接全部，保留组合月费 40
+
+
+class BundleExitStatus(StrEnum):
+    CONSENT_PENDING = "consent_pending"           # 收集同意/核验中
+    PLAN_READY = "plan_ready"                     # 依赖检查通过，执行计划已生成
+    EXECUTING = "executing"                        # 网络接管执行中
+    TAKEOVER_BLOCKED = "takeover_blocked"          # 某服务接管被拒/同意撤回
+    SERVICES_READY = "services_ready"              # 全部非主号服务已生效，可注销主号
+    MAIN_CANCELLED = "main_cancelled"              # 原主号已注销，旧人退出
+    SETTLEMENT_PENDING = "settlement_pending"      # 待收新押金/核实旧费/退款
+    FEE_REVIEW_REQUIRED = "fee_review_required"    # 存在金额未确认旧费，保持待核
+    REFUND_UNKNOWN = "refund_unknown"              # 退款请求结果未知，须查询原请求
+    COMPLETED = "completed"                         # 网络交接 + 新旧结算全部完成
+    WITHDRAWN = "withdrawn"                         # 生效前同意撤回，计划作废
+
+
+class ConsentRole(StrEnum):
+    ORIGINAL_HOLDER = "original_holder"    # 原持有人同意退出
+    SERVICE_USER = "service_user"          # 拆分路径下逐个服务使用人
+    NEW_HOLDER = "new_holder"              # 整体受让新持有人
+
+
+class ConsentDecision(StrEnum):
+    PENDING = "pending"
+    AGREED = "agreed"
+    DECLINED = "declined"
+    WITHDRAWN = "withdrawn"
+
+
+class FeeStatus(StrEnum):
+    RECORDED = "recorded"        # 普通记账
+    UNCONFIRMED = "unconfirmed"  # 金额未确认，必须待核
+    CONFIRMED = "confirmed"
+    PAID = "paid"
+    REFUNDED = "refunded"
+    COLLECTED = "collected"
+
+
+class BundleRecordType(StrEnum):
+    LATE_CANCELLATION = "late_cancellation"        # 已生效后迟到的取消记录
+    DUPLICATE_REFUND_RECEIPT = "duplicate_refund_receipt"
+    LATE_OLD_CALL_RECORD = "late_old_call_record"  # 旧话单晚到
+    REFUND_RESPONSE_LOST = "refund_response_lost"
 
 
 class CommandStatus(StrEnum):
